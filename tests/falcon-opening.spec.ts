@@ -35,20 +35,18 @@ for(const {locale,width,height} of [{locale:'ar',width:1440,height:900},{locale:
     expect(requests).toEqual([]);
   });
 }
-test('skip is keyboard accessible and aborts pending media',async({page})=>{
-  await page.route('**/peregrine.glb',async r=>{await new Promise(resolve=>setTimeout(resolve,3500));await r.abort().catch(()=>{});});
+test('intro has no visible skip button; Escape aborts pending media',async({page})=>{
+  await page.route(/\/falcon\/peregrine\.glb(?:\?.*)?$/,async r=>{await new Promise(resolve=>setTimeout(resolve,3500));await r.abort().catch(()=>{});});
   await page.goto('/ar',{waitUntil:'domcontentloaded'});
   await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','loading');
-  await page.keyboard.press('Tab');
-  await expect(page.locator('[data-falcon-skip]')).toBeFocused();
-  await page.keyboard.press('Enter');
+  await expect(page.locator(overlay+' button')).toHaveCount(0);
+  await page.keyboard.press('Escape');
   await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','skipped');
-  await expect(page.locator('#landing-title')).toBeFocused();
   await expect(page.locator(emblem)).toBeVisible();
   await expect(page.locator(overlay+' canvas')).toHaveCount(0);
 });
 test('failed model falls back to the official mark',async({page})=>{
-  await page.route('**/peregrine.glb',r=>r.abort());
+  await page.route(/\/falcon\/peregrine\.glb(?:\?.*)?$/,r=>r.abort());
   await page.goto('/en',{waitUntil:'domcontentloaded'});
   await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','fallback');
   await expect(page.locator(overlay)).toBeHidden();
@@ -68,4 +66,52 @@ test('non-hero deep links do not launch the opening',async({page})=>{
   await page.goto('/en#technologies',{waitUntil:'networkidle'});
   await expect(page.locator(overlay)).toBeHidden();
   await expect(page.locator(overlay+' canvas')).toHaveCount(0);
+});
+
+test('cold mobile navigation paints the white cover before React can load',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  let unblock=()=>{};
+  const gate=new Promise<void>(resolve=>{unblock=resolve;});
+  await page.route(/\/_next\/static\/chunks\/[^?]+\.js(?:\?|$)/,async route=>{await gate;await route.continue();});
+  try{
+    await page.goto('/ar',{waitUntil:'commit'});
+    const root=page.locator('html');
+    await expect(root).toHaveAttribute('data-wsg-cold-opening',/^\d+$/);
+    await expect(page.locator(overlay)).toHaveCount(0);
+    const cover=await root.evaluate(node=>{
+      const css=getComputedStyle(node,'::before');
+      return {position:css.position,color:css.backgroundColor,prioritized:css.zIndex,hit:document.elementFromPoint(195,420)===node};
+    });
+    expect(cover).toEqual({position:'fixed',color:'rgb(255, 255, 255)',prioritized:'20001',hit:true});
+    unblock();
+    await expect(page.locator(overlay)).toBeVisible();
+    await expect(root).not.toHaveAttribute('data-wsg-cold-opening',/./);
+    await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','playing');
+  }finally{unblock();}
+});
+
+test('the first-paint cover clears if scripts stall and does not reappear later',async({page})=>{
+  let unblock=()=>{};
+  const gate=new Promise<void>(resolve=>{unblock=resolve;});
+  await page.route(/\/_next\/static\/chunks\/[^?]+\.js(?:\?|$)/,async route=>{await gate;await route.continue();});
+  try{
+    await page.goto('/en',{waitUntil:'commit'});
+    const root=page.locator('html');
+    await expect(root).toHaveAttribute('data-wsg-cold-opening',/^\d+$/);
+    await expect(root).not.toHaveAttribute('data-wsg-cold-opening',/./,{timeout:6500});
+    await expect(page.locator('#landing-title')).toBeVisible();
+    unblock();
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator(overlay)).toBeHidden();
+  }finally{unblock();}
+});
+
+test('the homepage still opens normally without JavaScript',async({browser})=>{
+  const ctx=await browser.newContext({javaScriptEnabled:false});
+  try{
+    const page=await ctx.newPage();
+    await page.goto('/ar');
+    await expect(page.locator('html')).not.toHaveAttribute('data-wsg-cold-opening',/./);
+    await expect(page.locator('#landing-title')).toBeVisible();
+  }finally{await ctx.close();}
 });

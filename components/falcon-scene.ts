@@ -132,7 +132,7 @@ export async function startFalconOpening({layer,anchor,portrait,signal,ready,don
     renderer.toneMappingExposure=1.3;
     renderer.setClearColor(0x000000,0);
     surface.append(canvas);
-    const fetchModel=fetch('/falcon/peregrine.glb',{signal,cache:'force-cache'}).then(async r=>{
+    const fetchModel=fetch('/falcon/peregrine.glb?rig=ankles',{signal,cache:'force-cache'}).then(async r=>{
       if(!r.ok)throw Error('Falcon asset unavailable');
       const bytes=await r.arrayBuffer();
       if(signal.aborted)throw new DOMException('Opening cancelled','AbortError');
@@ -164,10 +164,24 @@ export async function startFalconOpening({layer,anchor,portrait,signal,ready,don
     const materials=new Set<THREE.MeshStandardMaterial>();
     const morph={value:0};
     let joints:THREE.Bone[]=[];
+    const soleContacts:Array<{mesh:THREE.SkinnedMesh;vertex:number;y:number}[]>=[[],[]];
     g.scene.traverse(o=>{
       if(o instanceof THREE.SkinnedMesh){
         o.frustumCulled=false;
         if(!joints.length)joints=o.skeleton.bones;
+        const a=o.geometry.attributes;
+        if(a.skinIndex&&a.skinWeight&&a.position){
+          for(let i=0;i<a.position.count;i++){
+            const y=a.position.getY(i);
+            if(y>-.151)continue;
+            for(let j=0;j<4;j++){
+              const joint=a.skinIndex.getComponent(i,j);
+              if((joint===8||joint===9)&&a.skinWeight.getComponent(i,j)>.87){
+                soleContacts[joint-8].push({mesh:o,vertex:i,y});break;
+              }
+            }
+          }
+        }
         const m=o.material as THREE.MeshStandardMaterial;
         m.transparent=true;
         m.depthWrite=true;
@@ -185,6 +199,7 @@ export async function startFalconOpening({layer,anchor,portrait,signal,ready,don
         materials.add(m);
       }
     });
+    soleContacts.forEach((points,i)=>{soleContacts[i]=points.sort((a,b)=>a.y-b.y).slice(0,90);});
     const mixer=new THREE.AnimationMixer(g.scene);
     const wing=mixer.clipAction(g.animations[0]).play();
     disposables.push({dispose:()=>{mixer.stopAllAction();mixer.uncacheRoot(g.scene);}});
@@ -226,13 +241,22 @@ export async function startFalconOpening({layer,anchor,portrait,signal,ready,don
     const bend=new THREE.Vector3(), up=new THREE.Vector3(0,1,0);
     const heading=new THREE.Matrix4(), rollAxis=new THREE.Vector3(0,0,1), zero=new THREE.Vector3();
     const pose=(x:number,y:number,z:number)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z,'YXZ'));
-    const parked=[pose(0,0,0),pose(-.05,1.57,-.08),pose(.02,.28,.085),
-      pose(-.05,-1.57,.08),pose(.02,-.28,-.085),pose(.59,0,0),pose(.58,0,-.09),pose(.54,0,.09)];
+    // Sweep each wing towards the tail, then roll the feather plane against
+    // the flank. Yaw alone leaves the broad plume splayed sideways.
+    const parked=[pose(0,0,0),pose(-1.15,1.71,-.11),pose(-.08,.10,.03),
+      pose(-1.15,-1.71,.11),pose(-.08,-.10,-.03),pose(.59,0,0),pose(.47,0,-.012),pose(.47,0,.012),pose(-.71,.04,0),pose(-.71,-.04,0)];
+    const wingRoots=[joints[1]?.position.clone(),joints[3]?.position.clone()];
+    const legRoots=[joints[6]?.position.clone(),joints[7]?.position.clone()];
     const brake=[pose(0,0,0),pose(-.12,.20,.49),pose(.03,.31,.30),
-      pose(-.12,-.20,-.49),pose(.03,-.31,-.30),pose(.23,0,0),pose(.47,0,0),pose(.43,0,0)];
+      pose(-.12,-.20,-.49),pose(.03,-.31,-.30),pose(.23,0,0),pose(.44,0,0),pose(.44,0,0),pose(-.21,0,0),pose(-.21,0,0)];
     const standing=pose(-.68,.57,-.02);
     const crouch=pose(-.54,.47,.012);
     const stance=new THREE.Quaternion();
+    const ankleRoots=[joints[8]?.position.clone(),joints[9]?.position.clone()];
+    const toeWorld=new THREE.Vector3(),toeScreen=new THREE.Vector3();
+    const shift=new THREE.Vector3(),localBase=new THREE.Vector3(),inverseParent=new THREE.Matrix4();
+    const footScreen=[{x:0,y:0,z:0},{x:0,y:0,z:0}];
+
     const rect=wordmark.getBoundingClientRect();
     const crestW=rect.width*.335,crestH=crestW*184.45/163.51;
     const fromX=rect.right-crestW*.53,fromY=rect.top+rect.height*.50;
@@ -271,7 +295,7 @@ export async function startFalconOpening({layer,anchor,portrait,signal,ready,don
       const size=mix(span*entry*depthScale,mark.w*2.02,smooth(u,.90,1));
       const perchBob=settle*(1-folded)*3 + folded*Math.sin((t-BEAT.touch)*5.5)*.55;
       // Enlarge upwards from the perch, then return to the unchanged emblem footprint.
-      rig.position.y+=projectedScale*(perchBob+(flare*.13+(perchScale-1)*.285)*(1-flash)*mark.h);
+      rig.position.y+=projectedScale*(perchBob+(flare*.13+(perchScale-1)*.285+settle*.02)*(1-flash)*mark.h);
       rig.scale.setScalar(projectedScale*mix(size*perchScale,mark.w*1.39,flash));
       rig.visible=t>=.72&&t<BEAT.morph+.55;
       const alpha=smooth(t,.72,1.12)*(1-smooth(t,BEAT.morph+.09,BEAT.morph+.53));
@@ -289,9 +313,59 @@ export async function startFalconOpening({layer,anchor,portrait,signal,ready,don
       for(let i=1;i<Math.min(joints.length,parked.length);i++){
         joints[i].quaternion.slerp(brake[i],flare*(1-folded)).slerp(parked[i],folded);
       }
+      wingRoots.forEach((base,index)=>{
+        if(!base)return;
+        const shoulder=joints[index===0?1:3];
+        shoulder.position.copy(base);
+        shoulder.position.x-=Math.sign(base.x)*.035*folded;
+        shoulder.position.y-=.019*folded;
+        shoulder.position.z+=.032*folded;
+        // Closed primaries stack over each other instead of keeping the
+        // full chord of an open wing from the supplied flight scan.
+        shoulder.scale.set(mix(1,.66,folded),1,mix(1,.30,folded));
+      });
+      // Extend both shanks under the body as weight transfers onto the feet.
+      // The toes keep their natural talon shape.
+      legRoots.forEach((base,index)=>{
+        if(!base)return;
+        const leg=joints[6+index];
+        leg.position.copy(base);
+        leg.position.x+=Math.sign(base.x)*.003*settle;
+        leg.position.z+=.007*settle;
+        leg.scale.set(1,mix(1,1.08,settle),1);
+      });
+      const ground=mark.y+mark.h*.385,lock=settle*(1-flash);
+      let shadowX=mark.x;
+      ankleRoots.forEach((base,i)=>{if(base)joints[8+i].position.copy(base);});
+      if(lock>0&&soleContacts.every(points=>points.length)){
+        // Plant against the lowest actual toe vertices, not an assumed joint
+        // origin. The farther foot gets a small independent correction.
+        rig.updateMatrixWorld(true);
+        soleContacts.forEach((points,i)=>{
+          const contact=footScreen[i];contact.y=-Infinity;
+          for(const {mesh,vertex} of points){
+            mesh.getVertexPosition(vertex,toeWorld).applyMatrix4(mesh.matrixWorld);
+            toeScreen.copy(toeWorld).project(camera);
+            const y=(1-toeScreen.y)*height*.5;
+            if(y>contact.y){contact.x=(1+toeScreen.x)*width*.5;contact.y=y;contact.z=toeWorld.z;}
+          }
+        });
+        const y=(footScreen[0].y+footScreen[1].y)*.5;
+        rig.position.y+=projectedScale*(y-ground)*lock;
+        footScreen.forEach((contact,i)=>{
+          const ankle=joints[8+i], parent=ankle.parent;
+          if(!parent)return;
+          const worldPixel=(camera.position.z-contact.z)*2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/height;
+          inverseParent.copy(parent.matrixWorld).invert();
+          localBase.set(0,0,0).applyMatrix4(inverseParent);
+          shift.set(0,clamp(contact.y-y,-10,10)*worldPixel*lock,0).applyMatrix4(inverseParent).sub(localBase);
+          ankle.position.add(shift);
+        });
+        shadowX=mix(mark.x,(footScreen[0].x+footScreen[1].x)*.5,lock);
+      }
       perchShadow.visible=t>BEAT.touch-.52&&t<BEAT.morph+.46;
       if(perchShadow.visible){
-        world(mark.x,mark.y+mark.h*.30,2.19,perchShadow.position);
+        world(shadowX,ground+1,2.19,perchShadow.position);
         perchShadow.scale.set(projectedScale*mark.w*.89*perchScale,projectedScale*mark.h*.133,1);
         perchShadowMat.uniforms.strength.value=.44*smooth(t,BEAT.touch-.48,BEAT.touch)*(1-flash);
       }

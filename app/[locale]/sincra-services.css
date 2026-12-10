@@ -16,6 +16,10 @@
 .sincra-service-card:hover .sincra-service-surface{box-shadow:0 14px 28px #1128471d}
 .sincra-service-card:nth-child(2) .sincra-service-surface{--sincra-top:#fcf8ed;--sincra-bottom:#efe0b9;--sincra-ink:#8a631f}
 .sincra-service-card:nth-child(3) .sincra-service-surface{--sincra-top:#f2f6f8;--sincra-bottom:#dce9e9;--sincra-ink:#376365}
+.fin-home .sincra-service-card:is(:nth-child(1),:nth-child(3)) .sincra-service-surface{
+  --sincra-ink:#2a537b;
+  background:linear-gradient(180deg,#132a44 0%,#2b4767 14%,#a8bfd8 39%,var(--sincra-top) 54%,var(--sincra-bottom) 100%);
+}
 .sincra-service-number{justify-self:start;display:inline-flex;align-items:center;gap:5px;width:fit-content;padding:4px 15px;background:#fff;border:1px solid #173b5912;border-radius:99px;color:#10233a;font-size:.88rem;line-height:1.2;font-weight:650}
 .sincra-service-art{display:grid;place-items:center;min-height:145px}
 .sincra-icon-disc{display:grid;place-items:center;border-radius:50%;width:clamp(92px,8.7vw,126px);aspect-ratio:1;background:radial-gradient(circle at 43% 32%,#fff 45%,#f9fbfe 85%);border:1px solid #142b4810;box-shadow:0 3px 5px #fff6,inset 0 0 0 2px #fff;color:var(--sincra-ink);transition:scale .62s cubic-bezier(.18,1.17,.31,1),opacity .54s var(--ease)}

@@ -233,6 +233,10 @@ html[dir=rtl] .fin-cta-art::after{transform:scaleX(-1)}
 .fin-about .fin-about-values .fin-value-card:nth-child(2){--value-glow:#f1d89e;--value-paper:#faf2dc;--value-ink:#86601d;--value-tier:1}
 .fin-about .fin-about-values .fin-value-card:nth-child(3){--value-glow:#b8cce3;--value-paper:#e9eff9;--value-ink:#193b63;--value-tier:2}
 .fin-about .fin-about-values .fin-value-card:nth-child(4){--value-glow:#e3d2ac;--value-paper:#f8f1e2;--value-ink:#765921;--value-tier:3}
+/* Vision and objectives: a navy cap only; the warm cards and all copy surfaces stay unchanged. */
+.fin-about .fin-about-values .fin-value-card:is(:nth-child(1),:nth-child(3)){
+ background:linear-gradient(180deg,#132a44 0%,#2b4767 13%,var(--value-glow) 40%,var(--value-paper) 55%,#f9fafc 72%);
+}
 .fin-about .fin-about-values .fin-value-card:hover{transform:none;box-shadow:0 14px 28px -21px #132b506f,inset 0 0 10px 2px #ffffffba}
 .fin-about .fin-about-values .fin-value-art{
  position:relative;isolation:isolate;display:grid;place-items:center;

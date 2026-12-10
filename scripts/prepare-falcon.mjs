@@ -36,11 +36,14 @@ for(let i=0;i<slots.length;i++){
 }
 g.materials.push({name:'Peregrine plumage',doubleSided:true,pbrMetallicRoughness:{baseColorTexture:{index:0,texCoord:0},metallicRoughnessTexture:{index:1,texCoord:1},metallicFactor:.06,roughnessFactor:.92},normalTexture:{index:3,texCoord:3,scale:.64},emissiveTexture:{index:2,texCoord:2},emissiveFactor:[.16,.16,.16]});
 const smooth=(lo,hi,x)=>{const t=Math.max(0,Math.min(1,(x-lo)/(hi-lo)));return t*t*(3-2*t);};
-const pivots=[[0,0,0],[.095,.035,.015],[.28,.048,.008],[-.095,.035,.015],[-.28,.048,.008],[0,.005,-.119],[.034,-.077,-.074],[-.034,-.077,-.074]];
-g.nodes.push({name:'Right shoulder',translation:pivots[1],children:[5]},{name:'Right wrist',translation:pivots[2].map((x,i)=>x-pivots[1][i])},{name:'Left shoulder',translation:pivots[3],children:[7]},{name:'Left wrist',translation:pivots[4].map((x,i)=>x-pivots[3][i])},{name:'Tail',translation:pivots[5]},{name:'Right foot',translation:pivots[6]},{name:'Left foot',translation:pivots[7]});
+const pivots=[[0,0,0],[.095,.035,.015],[.28,.048,.008],[-.095,.035,.015],[-.28,.048,.008],[0,.005,-.119],[.034,-.077,-.074],[-.034,-.077,-.074],[.033,-.145,-.088],[-.033,-.145,-.088]];
+g.nodes.push({name:'Right shoulder',translation:pivots[1],children:[5]},{name:'Right wrist',translation:pivots[2].map((x,i)=>x-pivots[1][i])},{name:'Left shoulder',translation:pivots[3],children:[7]},{name:'Left wrist',translation:pivots[4].map((x,i)=>x-pivots[3][i])},{name:'Tail',translation:pivots[5]},{name:'Right shank',translation:pivots[6],children:[11]},
+  {name:'Left shank',translation:pivots[7],children:[12]},
+  {name:'Right ankle',translation:pivots[8].map((v,i)=>v-pivots[6][i])},
+  {name:'Left ankle',translation:pivots[9].map((v,i)=>v-pivots[7][i])});
 const inverse=new Float32Array(pivots.length*16);
 pivots.forEach(([x,y,z],i)=>{inverse.set([1,0,0,0,0,1,0,0,0,0,1,0,-x,-y,-z,1],i*16);});
-g.skins.push({name:'Peregrine flight rig',skeleton:1,joints:[1,4,5,6,7,8,9,10],inverseBindMatrices:accessor(inverse,5126,'MAT4',pivots.length)});
+g.skins.push({name:'Peregrine flight rig',skeleton:1,joints:[1,4,5,6,7,8,9,10,11,12],inverseBindMatrices:accessor(inverse,5126,'MAT4',pivots.length)});
 
 for(const mesh of src.meshes){
   const p=mesh.primitives[0], a=p.attributes, pos=read(a.POSITION),n=pos.length/3,indices=read(p.indices);
@@ -51,7 +54,11 @@ for(const mesh of src.meshes){
     const [x,y,z]=xyz,w=smooth(.057,.145,Math.abs(x)),o=smooth(.205,.36,Math.abs(x)),tail=(1-w)*.91*(1-smooth(-.22,-.104,z));
     // Foot influence affects only the trailing talons, not the belly or tail.
     const foot=mesh===src.meshes[1]?(1-smooth(-.124,-.080,y))*smooth(-.122,-.107,z)*(1-smooth(-.040,-.025,z))*smooth(.010,.018,Math.abs(x)):0;
-    if(foot>0){joints.set([0,x>=0?6:7,0,0],i*4);weights.set([1-foot,foot,0,0],i*4);}
+    if(foot>0){
+      const toes=1-smooth(-.154,-.137,y);
+      joints.set([0,x>=0?6:7,x>=0?8:9,0],i*4);
+      weights.set([1-foot,foot*(1-toes),foot*toes,0],i*4);
+    }
     else {joints.set([0,x>=0?1:3,x>=0?2:4,5],i*4);weights.set([1-w-tail,w*(1-o),w*o,tail],i*4);}
   }
   const builder=new d.MeshBuilder(), dm=new d.Mesh(), encoder=new d.Encoder(), out=new d.DracoInt8Array(), attrs={},ids={};
@@ -86,7 +93,7 @@ const anim={name:'Peregrine Wingbeat',samplers:[],channels:[]};
 const beat=[.14,.73,.95,.64,.06,-.67,-.83,-.42,.14], fold=[-.06,-.18,-.24,-.08,.12,.235,.17,.035,-.06];
 const sample=(arr,phase)=>{const t=((phase%1)+1)%1*(arr.length-1),i=Math.floor(t),f=t-i;const a=arr[(i+arr.length-2)%(arr.length-1)],b=arr[i],c=arr[i+1],e=arr[(i+2)%(arr.length-1)];return .5*((2*b)+(-a+c)*f+(2*a-5*b+4*c-e)*f*f+(-a+3*b-3*c+e)*f*f*f);};
 function rotation(x,y,z){const c1=Math.cos(x/2),c2=Math.cos(y/2),c3=Math.cos(z/2),s1=Math.sin(x/2),s2=Math.sin(y/2),s3=Math.sin(z/2);return [s1*c2*c3+c1*s2*s3,c1*s2*c3-s1*c2*s3,c1*c2*s3+s1*s2*c3,c1*c2*c3-s1*s2*s3];}
-for(const n of [4,5,6,7,8,9,10]){
+for(const n of [4,5,6,7,8,9,10,11,12]){
   const e=new Float32Array((frames+1)*4);
   for(let i=0;i<=frames;i++){const t=i/frames,sign=n<6?1:-1,outer=n===5||n===7;
     const qs=n>=9?rotation(0,0,0):n===8?rotation(.085*Math.sin(2*Math.PI*t-.45),0,0):rotation(.036*Math.cos(t*2*Math.PI),sign*sample(fold,t)*(outer?.7:1),sign*(outer?.39*sample(beat,t-.067)+.045:sample(beat,t)));

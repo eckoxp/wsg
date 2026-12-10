@@ -6,8 +6,7 @@
 .falcon-seal{left:0;top:0;width:70px;height:auto;opacity:0;filter:drop-shadow(0 0 17px #e4b7657d)}
 .falcon-canvas{position:absolute;inset:0;z-index:2;opacity:0}
 .falcon-canvas canvas{display:block;width:100%;height:100%}
-.falcon-skip{position:absolute;z-index:4;pointer-events:auto;inset-inline-end:max(20px,env(safe-area-inset-right));inset-block-end:max(20px,env(safe-area-inset-bottom));border:1px solid #f0d18f7d;background:#0a1a30ef;color:#f3deae;padding:8px 17px;border-radius:999px;font:inherit;font-size:.86rem;min-height:44px;cursor:pointer}
-.falcon-skip:focus-visible,.falcon-landing:focus-visible{outline:2px solid #bc8a30;outline-offset:4px}
+.falcon-landing:focus-visible{outline:2px solid #bc8a30;outline-offset:4px}
 .falcon-landing{position:absolute;left:50%;inset-block-start:min(calc(100svh - clamp(68px,10svh,98px)),calc(100% - 64px));translate:-50% -50%;z-index:4;width:clamp(58px,7.8vw,100px);aspect-ratio:163.51/184.45;isolation:isolate;direction:ltr;display:block;-webkit-tap-highlight-color:transparent}
 @media(max-width:699px){
   .falcon-landing{
