@@ -180,6 +180,21 @@ html[dir=rtl] .fin-cta-art::after{transform:scaleX(-1)}
 .fin-cta-art .fin-cta-tile svg{width:45%;color:#10233a;filter:none}
 .fin-cta-art .fin-cta-tile-1 svg{width:52%;color:#10233a}
 
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .wsg-home-footer-cta .fin-cta-art::after{pointer-events:none}
+ .wsg-home-footer-cta .fin-cta-tile{
+   transform:perspective(680px) translateY(var(--cta-lift,0px)) rotateX(var(--cta-rx,0deg)) rotateY(var(--cta-ry,0deg));
+   transition:transform .28s var(--ease),box-shadow .32s var(--ease),border-color .32s var(--ease);
+ }
+ .wsg-home-footer-cta .fin-cta-tile::before{
+   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+   background:radial-gradient(circle at var(--cta-x,50%) var(--cta-y,50%),#fff4c7bb 0%,#fff1c24b 29%,transparent 69%);
+   opacity:var(--cta-glint,0);transition:opacity .28s var(--ease);
+ }
+ .wsg-home-footer-cta .fin-cta-tile[data-cta-near=true]{border-color:#ffeab6;box-shadow:0 18px 31px #07122580,0 0 23px #eabe6440,inset 0 1px 0 #fff6d0}
+}
+
+
 /* Entrance layers are nested so the zoom does not compete with ScrollTrigger. */
 .fin-guard-entry{position:absolute;inset:0;transform-origin:50% 10%;overflow:visible}
 .fin-person-stage[data-fin-entrance=ready] .fin-guard-entry{

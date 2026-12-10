@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import {ArrowRight,Cctv,Mail,MapPin,PawPrint,Phone,ShieldCheck} from 'lucide-react';
+import {ArrowRight,Mail,MapPin,Phone} from 'lucide-react';
 import {getCompany} from '@/lib/company';
+import {FooterTileArt} from './footer-tile-art';
 import {content,pathFor,phoneHref,publicWordmark,tr,type Locale} from '@/lib/catalog';
 const socials=[
   {key:'facebook',ar:'فيسبوك',en:'Facebook',hosts:['facebook.com','fb.com'],glyph:'M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v7h4v-7h3l.6-4H13V9c0-.7.3-1 1-1Z'},
@@ -26,7 +27,7 @@ export async function Footer({locale:l}:{locale:Locale}){
           <p className="fin-body">{tr(l,'فريقنا جاهز لتقديم الاستشارة والحلول المناسبة لعملك.','Our team is ready to help you find the right security solution for your business.')}</p>
           <Link className="button fin-gold" href={pathFor(l,'contact')}>{tr(l,'تواصل معنا الآن','Contact us now')}<ArrowRight className="arrow-forward" size={17}/></Link>
         </div>
-        <div className="fin-cta-art" aria-hidden="true">{[Cctv,ShieldCheck,PawPrint].map((Icon,i)=><div className={'fin-cta-tile fin-cta-tile-'+i} key={i}><Icon strokeWidth={1.1}/></div>)}</div>
+        <FooterTileArt/>
       </div>
     </section>
     <div className="shell footer-grid">
