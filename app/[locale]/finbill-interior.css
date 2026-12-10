@@ -143,17 +143,6 @@ html[lang=ar] .wsg-public-main:not(:has(.wsg-landing)) .section-head h2{line-hei
 }
 .wsg-public-main:not(:has(.wsg-landing)) .service-index>li:hover{background:#fffdf6;border-color:#ccb47f}
 .wsg-public-main:not(:has(.wsg-landing)) .service-index>li>a{padding:clamp(12px,1.8vw,23px)}
-.wsg-public-main:not(:has(.wsg-landing)) .company-overview-grid{gap:clamp(27px,4.3vw,67px);align-items:center}
-.wsg-public-main:not(:has(.wsg-landing)) .company-values-grid{
-  gap:14px;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);
-}
-.wsg-public-main:not(:has(.wsg-landing)) .company-value{
-  border:1px solid var(--fi-line);border-radius:var(--fi-radius);
-  padding:var(--fi-card-pad);box-shadow:var(--fi-shadow);
-}
-.wsg-public-main:not(:has(.wsg-landing)) .company-value:nth-child(2){background:#edf2f8}
-.wsg-public-main:not(:has(.wsg-landing)) .company-value:nth-child(3){background:#f5f0e3;border-color:#e5dac0}
-.wsg-public-main:not(:has(.wsg-landing)) .company-value h3{color:var(--fi-ink)}
 .wsg-public-main:not(:has(.wsg-landing)) .read-layout{gap:clamp(24px,4.4vw,72px)}
 .wsg-public-main:not(:has(.wsg-landing)) :is(.read-layout aside,.policy-note){
   padding:clamp(17px,2.5vw,30px);border:1px solid var(--fi-line);
@@ -184,8 +173,22 @@ html[lang=ar] .wsg-public-main:not(:has(.wsg-landing)) .section-head h2{line-hei
   --fin-wave-end:var(--fi-warm);
 }
 .wsg-public-main .about-wave-panel .company-overview{
-  background:transparent;padding-block-end:clamp(105px,13vw,205px);
+  background:transparent;padding-block-end:clamp(104px,12vw,184px);
 }
+.wsg-public-main .about-wave-panel .company-overview-grid{
+  width:var(--fi-content);display:grid;grid-template-columns:minmax(0,1fr);
+  align-items:center;gap:clamp(13px,3vw,28px);
+}
+.wsg-public-main .about-wave-panel .company-overview-grid>*{min-width:0;margin:0}
+.wsg-public-main .about-wave-panel .company-overview-description{max-width:61ch;justify-self:start}
+.wsg-public-main .about-wave-panel .company-overview-description .lede{margin:0}
+@media(min-width:760px){
+ .wsg-public-main .about-wave-panel .company-overview-grid{
+  grid-template-columns:minmax(0,.94fr) minmax(0,1fr);gap:clamp(36px,7.3vw,115px);
+ }
+ .wsg-public-main .about-wave-panel .company-overview-description{justify-self:end}
+}
+.company-objectives-list{list-style:decimal;padding-inline-start:1.35em}
 .wsg-public-main .about-wave-panel .about-reference-copy h1{
   color:#fff;text-shadow:0 3px 18px #06192d80;
 }

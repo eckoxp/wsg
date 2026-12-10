@@ -3,8 +3,8 @@ import {notFound} from 'next/navigation';
 import {localeOf,tr} from '@/lib/catalog';
 import {pageData} from '@/lib/public-data';
 import {seo} from '@/lib/seo';
-import {editorialSections,isCompanyValue} from '@/lib/editorial-sections';
-import {CompanyOverview} from '@/components/company-about';
+import {editorialSections} from '@/lib/editorial-sections';
+import {CompanyAboutText,CompanyOverview} from '@/components/company-about';
 import {AboutTopicIcon} from '@/components/about-topic-icon';
 import {HeroWaveField} from '@/components/hero-wave-field';
 import {BodyText,Callout,Crumbs,EditorialHero,Forward} from '@/components/editorial';
@@ -21,13 +21,11 @@ export default async function Page({params}:Props){
   if(!doc){await managedRedirect('/'+l+'/'+page);notFound();}
   const {intro,items}=editorialSections(doc.body,doc.sections,l);
   const about=page==='about',privacy=page==='privacy';
-  const values=about?items.filter(isCompanyValue):[];
-  const chapters=about?items.filter(x=>!isCompanyValue(x)):items;
   return <>
     {about?<div className="about-wave-panel">
       <HeroWaveField/>
       <div className="shell about-page-crumbs"><Crumbs locale={l} items={[{title:doc.title,path:page}]}/></div>
-      <CompanyOverview locale={l} heading={doc.heading||doc.title} intro={doc.intro} items={values}/>
+      <CompanyOverview heading={doc.heading||doc.title} intro={doc.intro}/>
     </div>:
       <EditorialHero locale={l} variant="compact" title={doc.title} intro={privacy?undefined:doc.intro}
         image={doc.image} items={[{title:doc.title,path:page}]}/>}
@@ -42,9 +40,9 @@ export default async function Page({params}:Props){
           {items.map((s,i)=><li key={s.id}><a href={'#'+s.id}><span className="about-rail-marker">{about&&<AboutTopicIcon title={s.title}/>}<small dir="ltr">{String(i+1).padStart(2,'0')}</small></span><span>{s.title}</span><Forward size={15}/></a></li>)}
         </ol></nav>}
       </aside>
-      <article className="about-copy-stream">{intro&&<BodyText text={intro} html/>}{chapters.map((s,i)=><section key={s.id} data-reveal
+      <article className="about-copy-stream">{intro&&<BodyText text={intro} html/>}{items.map((s,i)=><section key={s.id} data-reveal
         className={'page-section chapter'+(s.id==='responsibility'?' impact-chapter':'')} id={s.id}>
-        <span className="chapter-number" aria-hidden="true" dir="ltr">{String(about?items.findIndex(x=>x.id===s.id)+1:i+1).padStart(2,'0')}</span><div><h2 className={about?"about-topic-heading":undefined}>{about&&<AboutTopicIcon title={s.title}/>}<span>{s.title}</span></h2><BodyText text={s.body} html={s.html}/></div>
+        <span className="chapter-number" aria-hidden="true" dir="ltr">{String(i+1).padStart(2,'0')}</span><div><h2 className={about?"about-topic-heading":undefined}>{about&&<AboutTopicIcon title={s.title}/>}<span>{s.title}</span></h2>{about?<CompanyAboutText item={s}/>:<BodyText text={s.body} html={s.html}/>}</div>
       </section>)}</article>
     </div></section>}
     {!privacy&&<Callout locale={l}/>}

@@ -78,7 +78,7 @@ test('the four requested elements are gone without removing primary content',asy
     for(const path of ['about','services','contact','news']){
       expect((await page.goto('/'+l+'/'+path))?.status()).toBe(200);
       if(path==='about'||path==='services')await expect(page.locator('main #top .editorial-plate, main #top .editorial-image')).toHaveCount(0);
-      if(path==='about')await expect(page.locator('.company-values-grid article')).toHaveCount(4);
+      if(path==='about')await expect(page.locator('.about-copy-stream .chapter').first()).toBeVisible();
       if(path==='services')await expect(page.locator('.featured-services .service-card img')).toHaveCount(3);
       if(path==='contact'){await expect(page.locator('#top a[href="#enquiry"]')).toHaveCount(0);await expect(page.locator('#enquiry form')).toBeVisible();}
       if(path==='news'){await expect(page.locator('.results-heading,form.filters')).toHaveCount(0);await expect(page.locator('.news-feature')).toBeVisible();await expect(page.locator('.news-results .news-card')).toBeVisible();}
