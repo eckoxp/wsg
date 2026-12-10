@@ -1,0 +1,389 @@
+{
+  "company": {
+    "name": {
+      "ar": "حراسات الوطن",
+      "en": "Alwatan Guards"
+    },
+    "fullName": {
+      "ar": "حراسات الوطن للحراسات الأمنية والخدمات المساندة",
+      "en": "Alwatan Guards for Security Guarding and Support Services"
+    },
+    "tagline": {
+      "ar": "الحراسات الأمنية والخدمات المساندة",
+      "en": "Security guarding and support services"
+    },
+    "description": {
+      "ar": "حلول أمنية مخصّصة لحماية المنشآت والأفراد والأصول، تجمع بين فرق الحراسة المدرّبة وتقنيات المراقبة والأمن الرقمي.",
+      "en": "Tailored protection for people, facilities and assets, bringing together trained guards, surveillance technology and digital security."
+    },
+    "phone": "0559777222",
+    "phoneIntl": "+966559777222",
+    "email": "info@wsg.com.sa",
+    "address": {
+      "ar": "شارع الأحساء، حي الملز، المملكة العربية السعودية",
+      "en": "Al Ahsa Street, Al Malaz, Saudi Arabia"
+    },
+    "whatsapp": "https://wa.me/966559777222",
+    "social": {},
+    "maps": null,
+    "logo": "/source/logo.png",
+    "logoLight": "/source/logo-white.png",
+    "favicon": "/source/favicon.png",
+    "hero": "/source/hero.webp",
+    "footer": "/source/footer.webp",
+    "colors": {
+      "gold": "#E8B870",
+      "goldBright": "#F0C078",
+      "goldDeep": "#E0A858",
+      "charcoal": "#505050",
+      "charcoalDeep": "#484848"
+    },
+    "logoOnDark": "/source/logo-on-dark.png",
+    "source": "https://wsg.com.sa/ar/"
+  },
+  "pages": [
+    {
+      "slug": "about",
+      "title": {
+        "ar": "من نحن",
+        "en": "About us"
+      },
+      "intro": {
+        "ar": "نحن في شركة الوطن للحراسة الأمنية نفخر بتقديم خدمات أمنية متميزة وشاملة لعملائنا. نحن نعتبر أنفسنا شريكًا استراتيجيًا للشركات والمنشآت في مجال حماية الأصول والموارد البشرية وضمان سلامة وأمان البيئة العامة. نحن نعمل بجدية واحترافية لتزويد عملائنا بحلول أمنية مخصصة وفعالة تلبي احتياجاتهم الفردية.",
+        "en": "At Alwatan Guards, we take pride in providing comprehensive, high-quality security services. We see ourselves as a strategic partner to businesses and organisations in protecting their assets and people and keeping their environment safe and secure. We work diligently and professionally to deliver tailored, effective security solutions that meet each client’s needs."
+      },
+      "image": "/source/hero.webp",
+      "legacy": [
+        "/ar/Doc/?id=-1",
+        "/ar/Doc?Id=-1",
+        "/ar/Doc?Id=1"
+      ],
+      "sections": [
+        {
+          "title": {
+            "ar": "الرؤية",
+            "en": "Vision"
+          },
+          "body": {
+            "ar": "أن نصبح الشركة الرائدة في مجال الحراسة الأمنية، معترف بها بمستوى عالٍ من الاحترافية والابتكار، وتقديم حلول أمنية مخصصة تلبي تطلعات عملائنا.",
+            "en": "To become the leading company in security guarding, recognised for professionalism, innovation and tailored security solutions that meet our clients’ expectations."
+          }
+        },
+        {
+          "title": {
+            "ar": "الرسالة",
+            "en": "Mission"
+          },
+          "body": {
+            "ar": "نحن نسعى لتوفير خدمات حراسة أمنية متميزة، ترتكز على الجودة والموثوقية والاعتمادية، وتهدف إلى حماية الممتلكات والأصول وتعزيز السلامة والأمان لعملائنا.",
+            "en": "To provide outstanding security guarding services grounded in quality, reliability and dependability, protecting property and assets and enhancing our clients’ safety and security."
+          }
+        },
+        {
+          "title": {
+            "ar": "الأهداف",
+            "en": "Objectives"
+          },
+          "body": {
+            "ar": "تقديم خدمات حراسة أمنية عالية الجودة وفقًا لأعلى المعايير المهنية.\n\nتلبية احتياجات عملائنا من خلال تقديم حلول أمنية مخصصة وفقًا لمتطلباتهم الفردية.\n\nتطوير فريق عمل محترف ومدرب بشكل مستمر للتعامل مع التحديات الأمنية المتغيرة.",
+            "en": "Provide high-quality security guarding services in line with the highest professional standards.\n\nMeet our clients’ needs with security solutions tailored to their individual requirements.\n\nDevelop a professional team through continuous training to respond to changing security challenges."
+          }
+        },
+        {
+          "title": {
+            "ar": "مسؤوليتنا الاجتماعية",
+            "en": "Social responsibility"
+          },
+          "body": {
+            "ar": "نحن نؤمن بأن المسؤولية المجتمعية هي جزء لا يتجزأ من هويتنا كشركة، ونعمل بجد لتحقيق التوازن بين النجاح التجاري والمساهمة الاجتماعية الإيجابية.",
+            "en": "We believe social responsibility is integral to who we are, and we work hard to balance commercial success with a positive contribution to society."
+          }
+        },
+        {
+          "title": {
+            "ar": "الخبرة والتدريب",
+            "en": "Experience and training"
+          },
+          "body": {
+            "ar": "نستند إلى خبرة فرقنا في الحراسة والأمن، ونطوّر مهاراتهم بالتدريب المستمر. نعمل عن قرب مع العميل لفهم كل موقع وتطوير استراتيجية تناسب تحدياته.",
+            "en": "Our teams bring experience in security and guarding, with ongoing training to develop their skills. We work closely with clients to understand each site and devise a strategy suited to its challenges."
+          }
+        },
+        {
+          "title": {
+            "ar": "حلول مخصّصة",
+            "en": "Tailored solutions"
+          },
+          "body": {
+            "ar": "من حماية المباني إلى تأمين الفعاليات وحماية المعلومات والتجارة الإلكترونية، نجمع بين الخبرة والأدوات التقنية بحسب نطاق كل مشروع.",
+            "en": "From building protection and event security to information and e-commerce protection, we bring together expertise and technical tools suited to each project."
+          }
+        },
+        {
+          "title": {
+            "ar": "الاعتمادية والنزاهة",
+            "en": "Reliability and integrity"
+          },
+          "body": {
+            "ar": "نتعامل مع الاعتمادية والسرية باعتبارهما جزءًا من الخدمة، ونعمل وفق المعايير المهنية والمتطلبات القانونية والأخلاقية. نخدم قطاعات الأعمال والجهات الحكومية والعامة.",
+            "en": "We treat reliability and confidentiality as part of the service, and work to professional, legal and ethical standards. Our services support businesses, government bodies and public-sector organisations."
+          }
+        },
+        {
+          "title": {
+            "ar": "خيارات مرنة",
+            "en": "Flexible options"
+          },
+          "body": {
+            "ar": "نقدّم خيارات مرنة بحسب نطاق العمل واحتياج العميل وميزانيته، ونحرص على بناء شراكات طويلة تقوم على الالتزام والنزاهة والابتكار.",
+            "en": "We provide flexible options based on scope, client needs and budget, and aim to build lasting partnerships founded on commitment, integrity and innovation."
+          }
+        }
+      ],
+      "heading": {
+        "ar": "حراسات الوطن للحراسات الأمنية والخدمات المساندة",
+        "en": "Alwatan Guards for Security Guarding and Support Services"
+      }
+    },
+    {
+      "slug": "contact",
+      "title": {
+        "ar": "اتصل بنا",
+        "en": "Contact us"
+      },
+      "intro": {
+        "ar": "أرسل لنا طلبك أو استفسارك، أو تواصل مباشرة مع فريق حراسات الوطن عبر الهاتف أو البريد الإلكتروني.",
+        "en": "Send us your request or enquiry, or speak directly with the WSG team by phone or email."
+      },
+      "legacy": [
+        "/ar/Contact",
+        "/ar/Contact/"
+      ],
+      "sections": []
+    },
+    {
+      "slug": "privacy",
+      "title": {
+        "ar": "سياسة الخصوصية",
+        "en": "Privacy policy"
+      },
+      "intro": {
+        "ar": "لم يُنشر نص سياسة خصوصية معتمد لهذه النسخة بعد. للاستفسار عن التعامل مع بياناتك، تواصل مع حراسات الوطن عبر info@wsg.com.sa.",
+        "en": "An approved privacy policy for this version has not been published yet. For questions about how your data is handled, contact WSG at info@wsg.com.sa."
+      },
+      "legacy": [
+        "/ar/Doc/?Id=-7",
+        "/ar/Doc?Id=-7"
+      ],
+      "draftPolicy": true,
+      "sections": []
+    }
+  ],
+  "services": [
+    {
+      "slug": "digital-security",
+      "title": {
+        "ar": "الأمن الرقمي",
+        "en": "Digital security"
+      },
+      "summary": {
+        "ar": "طبقات حماية متكاملة للممتلكات والمعلومات الحسّاسة، من المراقبة إلى التحقّق من الهوية والتحكّم في الوصول.",
+        "en": "Layered protection for property and sensitive information, from monitoring to identity verification and access control."
+      },
+      "body": {
+        "ar": "الأمن الرقمي: نقدم لك خدمة الأمن الرقمي الشاملة لحماية ممتلكاتك ومعلوماتك الحساسة. تعتمد هذه الخدمة على تقنيات الأمن التقنية لتوفير طبقة إضافية من الحماية والرقابة.\n\nكاميرات المراقبة: يتم تركيب كاميرات المراقبة عالية الدقة في مناطق الاهتمام لتسجيل الأحداث ومراقبة الأنشطة. يمكن رصد الصور والفيديو للمساعدة في تحليل الوضع وتوثيق الأحداث في حالة وقوع مخاطر أو حوادث. يتم توصيل هذه الكاميرات بأنظمة المراقبة المركزية للرصد والتحكم عن بُعد.\n\nأنظمة البصمة: تستخدم أنظمة البصمة للتحقق من هوية الأشخاص باستخدام بيانات بصمة الإصبع أو الوجه أو العين. يتم تسجيل البيانات البايومترية للأشخاص المصرح لهم فقط، مما يضمن التحكم في الوصول إلى المناطق الحساسة. توفر أنظمة البصمة مستويات عالية من الأمان والدقة في تحديد الهوية والتحقق منها.\n\nالبوابات الأمنية: تعمل البوابات الأمنية كنظام كشف وتفتيش للمعادن والأجسام المشبوهة. تستخدم في المناطق التي تتطلب رقابة صارمة على الوصول مثل المطارات والمراكز التجارية. تساعد البوابات الأمنية في اكتشاف الأشياء المحظورة أو الخطرة وتوفير بيئة آمنة للمرور.\n\nبالإضافة إلى ذلك، تشمل الأمن الرقمي أيضًا تقنيات أخرى مثل جدران الحماية الإلكترونية (Firewalls) وبرامج مكافحة الفيروسات وتشفير البيانات وإدارة الهوية والوصول. تعمل هذه التقنيات معًا لتوفير حماية شاملة للأنظمة والبيانات الحساسة الخاصة بك.\n\nنحن نوفر خدمات الأمن الرقمي الشاملة وتنفيذ وصيانة هذه التقنيات لضمان سلامة أعمالك وممتلكاتك الرقمية. نعمل على تخصيص الحلول وفقًا لاحتياجاتك الفردية ونوفر الدعم الفني المستمر لضمان الأداء الأمثل لنظام الأمان الرقمي.",
+        "en": "Digital security: Our comprehensive digital security service helps protect your property and sensitive information. It uses security technology to add a layer of protection and oversight.\n\nSurveillance cameras: High-resolution cameras are installed in key areas to record events and monitor activity. Images and footage help teams assess situations and document incidents. The cameras connect to a central system for remote monitoring and control.\n\nBiometric systems: Biometric systems verify identity using fingerprints, facial features or eye characteristics. Only authorised users are enrolled, so access to sensitive areas can be controlled. These systems provide a precise way to establish and verify identity.\n\nSecurity gates: Security gates screen for metals and suspicious objects. They are used at locations that require strict access controls, such as airports and shopping centres. Screening helps identify prohibited or dangerous items and makes entry safer.\n\nDigital security also includes firewalls, antivirus software, data encryption, and identity and access management. Together, these tools help protect sensitive systems and data.\n\nWe provide end-to-end digital security services, including implementation and maintenance, to protect your business and digital assets. We tailor the solution to your needs and provide ongoing technical support to keep your security systems working as intended."
+      },
+      "image": "/source/digital-security.webp",
+      "legacy": [
+        "/ar/Services/Details?Id=1043"
+      ]
+    },
+    {
+      "slug": "advanced-surveillance",
+      "title": {
+        "ar": "أحدث تقنيات المراقبة",
+        "en": "Advanced surveillance"
+      },
+      "summary": {
+        "ar": "مراقبة أمنية تجمع بين كاميرات عالية الدقة ومستشعرات متقدمة وتحليل ذكي للصور والتنبيهات.",
+        "en": "Security monitoring that combines high-resolution cameras, advanced sensors, intelligent image analysis and alerts."
+      },
+      "body": {
+        "ar": "نحن نقدم لك خدمة المراقبة الأمنية المتقدمة باستخدام أحدث التقنيات الحديثة والمبتكرة. باعتماد أنظمة المراقبة المتطورة، نضمن لك حماية فعالة وشاملة لممتلكاتك ومواردك الثمينة.\n\nتعتمد خدمتنا على استخدام أحدث التقنيات في مجال المراقبة، مثل كاميرات المراقبة عالية الدقة وأنظمة الاستشعار المتقدمة والتحليل الذكي للصور. نحن نقدم لك رؤية فائقة الوضوح لأماكن الحراسة والمناطق الحساسة على مدار الساعة، مما يساعد في رصد أي نشاط مشبوه أو تهديدات محتملة.\n\nتضمن لك خدمتنا الحصول على تنبيهات فورية في حالة اكتشاف أي حدث غير مرغوب فيه، مما يسمح لك بالتصرف السريع واتخاذ الإجراءات الضرورية للتصدي للتهديدات والحفاظ على الأمان. بفضل التحليل الذكي للبيانات، يمكننا تمييز الأنماط الغير عادية وتحديد المخاطر المحتملة، مما يعزز قدرتنا على الوقاية والتصدي للتهديدات المحتملة.\n\nنحن نعمل مع فريق من ذوي الخبرة والتدريب العالي في مجال الأمن والمراقبة، ونوفر لك خدمة متكاملة وموثوقة. نحن نلتزم بتوفير حلول مخصصة تتناسب مع احتياجاتك الفردية، سواء كنت تحتاج إلى حماية لمنزلك، مكتبك، أو منشأتك التجارية.\n\nاستعن بخدمتنا المتقدمة في مجال المراقبة واحصل على راحة البال والثقة في الحفاظ على سلامة وأمان ممتلكاتك. اطلب خدمتنا اليوم واستفد من أحدث التقنيات المتاحة لتحقيق الأمان والحماية الشاملة.",
+        "en": "We provide advanced security monitoring using modern surveillance technology to help protect your property and valuable assets.\n\nOur service uses high-resolution cameras, advanced sensors and intelligent image analysis. It gives you a clear view of guarded locations and sensitive areas around the clock, helping you identify suspicious activity and potential threats.\n\nThe system can send immediate alerts when it detects an incident, giving you time to respond and take appropriate action. Intelligent data analysis helps identify unusual patterns and potential risks, allowing security teams to take preventive action.\n\nOur team has extensive training and experience in security and surveillance. We provide an integrated service and tailor it to your needs, whether you are protecting a home, an office or a commercial facility.\n\nChoose our advanced surveillance service for greater peace of mind about the safety of your property. Request the service to put modern surveillance tools to work for your site."
+      },
+      "image": "/source/advanced-surveillance.webp",
+      "legacy": [
+        "/ar/Services/Details?Id=1042"
+      ]
+    },
+    {
+      "slug": "k9",
+      "title": {
+        "ar": "برنامج الكي ناين",
+        "en": "K9 Program"
+      },
+      "summary": {
+        "ar": "نقدم لك خدمة الكي ناين، وهو برنامج تدريب الكلاب البوليسية المتخصصة في الأمن والحماية. تعتبر الكلاب البوليسية شركاء قويين في تعزيز الأمان وتحقيق الحماية الشاملة.",
+        "en": "Our K9 Program trains police dogs for specialist security and protection duties. These dogs work alongside security teams to strengthen safety and provide more comprehensive protection."
+      },
+      "body": {
+        "ar": "برنامج الكي ناين\n\nيتم تدريب الكلاب البوليسية للقيام بمهام متنوعة مثل الكشف عن المخدرات والمتفجرات، والمساعدة في تأمين المناطق المهمة، وتتبع المفقودين، والمشاركة في عمليات البحث والإنقاذ، وتطبيق إجراءات الاعتقال، والدفاع عن الفرق الأمنية.\n\nتعتبر الكلاب البوليسية فعالة للغاية في الكشف عن المخاطر وتحذير من التهديدات المحتملة. تمتاز بحاسة شم قوية وقدرة على اكتشاف المواد المشبوهة والمخدرات بدقة عالية. تساعد الكلاب البوليسية أيضًا في تطويق الأشخاص المشتبه بهم والمساعدة في تأمين المنطقة.\n\nنحن نعمل مع فريق متخصص من المدربين المحترفين في تدريب الكلاب البوليسية وتأهيلها للعمل في مجال الأمن والحماية. نحن نلتزم بتوفير كلاب بوليسية مدربة على أعلى مستوى من الكفاءة والاحترافية.\n\nاستعن بخدمة الكي ناين واستفد من قدرات الكلاب البوليسية المدربة بشكل متخصص في تعزيز الأمان وحماية ممتلكاتك ومنشآتك. اعتمد على هذه الشركاء ذوي القدرات الفائقة لتحقيق الحماية الشاملة والاطمئنان إلى سلامة المحيط الخاص بك.",
+        "en": "K9 Program\n\nPolice dogs are trained for a range of duties, including detecting narcotics and explosives, helping secure critical areas, tracking missing persons, taking part in search and rescue, and supporting security teams during arrests and in the field.\n\nWith their acute sense of smell, police dogs can detect suspicious substances and narcotics and alert teams to potential risks. They can also assist security teams in containing suspects and securing an area.\n\nWe work with specialist trainers who prepare police dogs for security and protection duties. We are committed to providing dogs trained to a high standard of proficiency and professionalism.\n\nOur K9 service helps strengthen security and protect your property and facilities. Specially trained dogs work alongside your security team to support comprehensive protection and give you greater peace of mind."
+      },
+      "image": "/source/k9.webp",
+      "legacy": [
+        "/ar/Services/Details?Id=1039"
+      ]
+    },
+    {
+      "slug": "facility-guarding",
+      "title": {
+        "ar": "حراسة وتأمين المنشآت",
+        "en": "Facility guarding"
+      },
+      "summary": {
+        "ar": "حراسة المباني والمنشآت الصناعية والتجارية والحكومية.",
+        "en": "Guarding for industrial, commercial and government premises."
+      },
+      "body": {
+        "ar": "تقدّم حراسات الوطن حلول حراسة للمباني والمنشآت الصناعية والتجارية والحكومية. تعمل الفرق المدرّبة على مدار الساعة لدعم أمن الممتلكات والموظفين والزوار، وفق نطاق الحراسة واحتياجات الموقع.",
+        "en": "WSG provides guarding for industrial, commercial and government premises. Trained teams work around the clock to help protect property, staff and visitors, according to the assignment and the needs of each site."
+      },
+      "image": "/source/hero.webp",
+      "catalog": false,
+      "legacy": []
+    },
+    {
+      "slug": "event-security",
+      "title": {
+        "ar": "حراسة الفعاليات والتجمّعات",
+        "en": "Event security"
+      },
+      "summary": {
+        "ar": "دعم أمني للمؤتمرات والحفلات والمعارض والتجمّعات العامة.",
+        "en": "Security support for conferences, gatherings and exhibitions."
+      },
+      "body": {
+        "ar": "توفّر حراسات الوطن فرق حراسة للفعاليات العامة، مثل المؤتمرات والحفلات والمعارض. تشمل الخدمة تنظيم حركة الجمهور والعمل مع منظّمي الحدث لدعم سلامة الحاضرين.",
+        "en": "WSG provides guarding teams for public events, including conferences, celebrations and exhibitions. Teams assist with crowd movement and work with organisers to support attendee safety."
+      },
+      "image": "/source/hero.webp",
+      "catalog": false,
+      "legacy": []
+    },
+    {
+      "slug": "security-investigations",
+      "title": {
+        "ar": "التحقيقات الأمنية",
+        "en": "Security investigations"
+      },
+      "summary": {
+        "ar": "متابعة الحوادث والمخالفات والتهديدات الأمنية لمساعدة الجهات على اتخاذ الإجراء المناسب.",
+        "en": "Review of incidents, violations and threats to inform appropriate next steps."
+      },
+      "body": {
+        "ar": "يتولّى مختصّون التحقيق في الحوادث والمخالفات والتهديدات الأمنية. يهدف العمل إلى تزويد الجهة بالمعلومات اللازمة لتقييم الموقف واتخاذ الإجراءات الملائمة.",
+        "en": "Specialists investigate incidents, violations and security threats. The work aims to give organisations the information needed to assess the situation and decide on appropriate action."
+      },
+      "image": "/source/advanced-surveillance.webp",
+      "catalog": false,
+      "legacy": []
+    },
+    {
+      "slug": "risk-consulting",
+      "title": {
+        "ar": "استشارات الأمن وتقييم المخاطر",
+        "en": "Security consulting and risk assessment"
+      },
+      "summary": {
+        "ar": "تقييم بيئة العمل والمخاطر وتصميم استراتيجيات حماية تناسب المنشأة.",
+        "en": "Assessment of operating environments and risks, with protection strategies suited to each facility."
+      },
+      "body": {
+        "ar": "تستعرض حراسات الوطن البيئة الأمنية للمنشأة لتحديد أوجه القصور والمخاطر، وتقترح إجراءات وحلولًا تساعد في حماية الأصول وتحسين الجاهزية الأمنية وفق احتياجات الجهة.",
+        "en": "WSG reviews a facility's security environment to identify risks and gaps, then recommends measures that help protect assets and improve preparedness according to the organisation's needs."
+      },
+      "image": "/source/digital-security.webp",
+      "catalog": false,
+      "legacy": []
+    }
+  ],
+  "news": [
+    {
+      "slug": "biometric-security",
+      "title": {
+        "ar": "تحقيق الأمن عن طريق أنظمة البصمة",
+        "en": "Strengthening security with biometrics"
+      },
+      "summary": {
+        "ar": "كيف تُستخدم القياسات الحيوية للتحقّق من الهوية والتحكّم في الوصول؟",
+        "en": "How biometric systems verify identity and control access."
+      },
+      "body": {
+        "ar": "تعتمد أنظمة البصمة على استخدام البيانات البيومترية الفريدة للأفراد، مثل بصمات الأصابع وخصائص العين والصوت، لتحديد هويتهم والتحقق منها. وفيما يلي توضيح لكيفية عمل هذه الأنظمة ودورها في تعزيز الأمان الرقمي:\n\n1. تسجيل البيانات البيومترية\nعند تسجيل البيانات البيومترية، تُجمع معلومات محددة عن الأفراد، مثل بصمات الأصابع أو خصائص الوجه أو العين. وتُحوّل هذه المعلومات إلى بيانات رقمية تمثّل ملامحهم الفريدة، وتُحفظ ضمن قاعدة بيانات محمية.\n\n2. مطابقة البيانات\nعند تقديم معلومات بيومترية للتحقق من الهوية، تُقارَن بالبيانات المسجّلة مسبقًا في قاعدة البيانات. وتستخدم الأنظمة خوارزميات للمطابقة وتحليل مدى التطابق.\n\n3. التحقق من الهوية\nعند تطابق البيانات المقدّمة مع البيانات المسجّلة، يتحقق النظام من هوية الشخص. وإذا كانت لديه صلاحية الدخول، يسمح له بالوصول إلى المنطقة أو النظام المستهدف. وفي حال عدم التطابق، يرفض الوصول أو يطلب وسيلة تحقق إضافية، بحسب إعدادات النظام.\n\n4. الأمان والحماية\nتساعد البيانات البيومترية في تعزيز الأمان الرقمي لأنها أصعب تقليدًا من كلمات المرور البسيطة. ولحمايتها، ينبغي تخزينها بصورة مشفّرة واستخدام بروتوكولات آمنة عند نقلها بين الأجهزة والأنظمة المرتبطة.\n\n5. استخدامات متعددة\nتُستخدم أنظمة البصمة للتحكم في دخول أماكن مثل البنوك والمباني الحكومية، وكذلك لفتح الهواتف والأجهزة اللوحية والوصول إلى التطبيقات والملفات. ويمكن استخدامها أيضًا لتأكيد هوية المستخدم قبل الوصول إلى بيانات حساسة، مثل المعلومات الشخصية والبيانات البنكية.\n\nقد تقلّل أنظمة البصمة بعض المخاطر المرتبطة بكلمات المرور والرموز السرية، لكنها ليست خالية من الثغرات. ومن المهم حماية البيانات البيومترية من الاختراق أو الاستخدام غير المصرح به، واختيار وسائل التحقق بحسب مستوى حساسية الوصول.\n\nبشكل عام، تعد أنظمة البصمة وسيلة فعّالة للتحقق من الهوية والتحكم في الوصول، ويُتوقّع أن يتوسع استخدامها مع تطور تقنيات حماية البيانات.",
+        "en": "Biometric systems use individual characteristics, such as fingerprints, eye features and voice, to identify people and verify who they are. Here is how these systems work and how they can strengthen digital security:\n\n1. Enrolling biometric data\nDuring enrolment, the system collects specific characteristics, such as fingerprints or facial or eye features. It converts the information into a digital representation of those individual features and stores it in a protected database.\n\n2. Matching the data\nWhen a person presents a biometric sample to verify their identity, the system compares it with the previously enrolled data. Matching algorithms assess how closely the new sample corresponds to the stored record.\n\n3. Verifying identity\nIf the data matches, the system verifies the person's identity. A person with the appropriate permissions can access the area or system. If the data does not match, the system denies access or requests another verification method, depending on its configuration.\n\n4. Security and protection\nBiometric characteristics are harder to imitate than simple passwords, which can help improve digital security. Biometric records should be encrypted in storage, and secure protocols should protect them as they move between connected devices and systems.\n\n5. Common uses\nBiometrics can control access to locations such as banks and government buildings, unlock phones and tablets, and protect access to apps and files. They can also confirm a user's identity before granting access to sensitive data such as personal or banking information.\n\nBiometric systems can reduce some risks associated with passwords and PINs, but they are not immune to vulnerabilities. Biometric data should be protected from breaches and unauthorised use, and verification methods should be chosen according to the sensitivity of the access.\n\nOverall, biometrics are an effective tool for identity verification and access control. Their use is expected to grow as data protection technology develops."
+      },
+      "image": "/source/biometric-security.webp",
+      "legacy": [
+        "/ar/News/Details?Id=1044"
+      ],
+      "date": null,
+      "featured": true,
+      "category": {
+        "slug": "technology",
+        "title": {
+          "ar": "تقنيات الأمن",
+          "en": "Security technology"
+        }
+      }
+    },
+    {
+      "slug": "digital-security-services",
+      "title": {
+        "ar": "خدمات الأمن الرقمي",
+        "en": "Digital security services"
+      },
+      "summary": {
+        "ar": "دور كاميرات المراقبة وأنظمة البصمة والبوابات في حماية المنشآت وتنظيم الدخول.",
+        "en": "How cameras, biometrics and gates help protect facilities and manage entry."
+      },
+      "body": {
+        "ar": "كاميرات المراقبة والأمان الرقمي\nتعد كاميرات المراقبة من أبرز التقنيات المستخدمة في خدمات الأمان الرقمي. توفّر هذه الكاميرات رؤية شاملة للمنشآت والمناطق المحددة، مما يساعد على كشف الأنشطة غير المرغوب فيها والمخاطر الأمنية. وتدعم بعض أنظمة المراقبة الحديثة التعرّف على الوجوه وتحليل الأنماط، لمساعدة فرق الأمن على رصد التهديدات المحتملة.\n\nأنظمة البصمة والحماية الرقمية\nتعتبر أنظمة البصمة من الأدوات الحديثة التي تساهم في تعزيز الأمان الرقمي. تعتمد على تحليل وتسجيل البيانات البيومترية الفريدة للأفراد، مثل بصمات الأصابع وخصائص العين والصوت. وتساعد على التحقق من الهوية ومنع الوصول غير المصرح به، سواء في الأماكن المادية مثل البنوك والمباني التجارية، أو في الأنظمة والتطبيقات الإلكترونية.\n\nتكنولوجيا البوابات الأمنية والأمان الرقمي\nتساعد البوابات الأمنية على تنظيم حركة الأفراد والمركبات في المنشآت الحساسة. وتتضمن تقنيات مثل أجهزة الكشف عن المعادن وأنظمة التعرّف على الوجه والبطاقات الذكية. وتدعم هذه الأدوات ضبط الوصول إلى المناطق المقيّدة والتحقق من صلاحية الدخول.\n\nتلعب خدمات الأمان الرقمي دورًا حيويًا في حماية المنشآت والأصول من التهديدات الأمنية. ومن خلال الجمع بين كاميرات المراقبة وأنظمة البصمة والبوابات الأمنية، يمكن تعزيز الحماية والتحكم في الوصول وتقليل المخاطر، مما يساعد على توفير بيئة عمل آمنة وموثوقة.",
+        "en": "Surveillance cameras and digital security\nSurveillance cameras are widely used in digital security. They provide coverage of facilities and designated areas, helping security teams detect unwanted activity and potential risks. Some modern systems support facial recognition and pattern analysis to help teams identify potential threats.\n\nBiometrics and digital protection\nBiometric systems can strengthen digital security by enrolling and analysing individual characteristics, such as fingerprints, eye features and voice. They help verify identity and prevent unauthorised access to physical locations such as banks and commercial buildings, as well as to digital systems and applications.\n\nSecurity gate technology and digital security\nSecurity gates help manage the movement of people and vehicles through sensitive facilities. They can combine metal detectors, facial recognition and smart-card systems. These tools help control access to restricted areas and verify whether a person is authorised to enter.\n\nDigital security services help protect facilities and assets from security risks. Combining surveillance cameras, biometrics and security gates can strengthen protection, control access and reduce risks, helping create a safe and reliable working environment."
+      },
+      "image": "/source/digital-security-services.webp",
+      "legacy": [
+        "/ar/News/Details?Id=1040"
+      ],
+      "date": null,
+      "featured": false,
+      "category": {
+        "slug": "technology",
+        "title": {
+          "ar": "تقنيات الأمن",
+          "en": "Security technology"
+        }
+      }
+    }
+  ],
+  "redirects": {
+    "/ar/Doc/?id=-1": "/ar/about",
+    "/ar/Doc?Id=-1": "/ar/about",
+    "/ar/Doc?Id=1": "/ar/about",
+    "/ar/Doc/?Id=-7": "/ar/privacy",
+    "/ar/Doc?Id=-7": "/ar/privacy",
+    "/ar/Services": "/ar/services",
+    "/ar/Services/": "/ar/services",
+    "/ar/News": "/ar/news",
+    "/ar/News/": "/ar/news",
+    "/ar/Contact": "/ar/contact",
+    "/ar/Contact/": "/ar/contact",
+    "/ar/Services/Details?Id=1043": "/ar/services/digital-security",
+    "/ar/Services/Details?Id=1042": "/ar/services/advanced-surveillance",
+    "/ar/Services/Details?Id=1039": "/ar/services/k9",
+    "/ar/News/Details?Id=1044": "/ar/news/biometric-security",
+    "/ar/News/Details?Id=1040": "/ar/news/digital-security-services"
+  }
+}

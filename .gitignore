@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.next-*/
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+.wsg-media/
+playwright-report/
+test-results/
+generated/
+.DS_Store
+
+review-captures/

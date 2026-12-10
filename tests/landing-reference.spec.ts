@@ -1,0 +1,36 @@
+import {test,expect} from '@playwright/test';
+
+for(const [locale,width,height] of [['ar',1440,950],['ar',390,844],['en',1440,950],['en',360,800]] as const){
+  test(`reference landing: ${locale} at ${width}px`,async({page})=>{
+    await page.setViewportSize({width,height});
+    expect((await page.goto('/'+locale))?.status()).toBe(200);
+    const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+    const root=page.locator('.wsg-landing');
+    await expect(root.locator('h1')).toHaveCount(1);
+    await expect(root.locator('.fin-about-values .landing-value')).toHaveCount(4);
+    await expect(root.locator('#company img')).toHaveCount(0);
+    await expect(root.locator('.fin-about-values h3')).toHaveText(locale==='ar'?['الرؤية','الرسالة','الأهداف','مسؤوليتنا الاجتماعية']:['Vision','Mission','Objectives','Social responsibility']);
+    const cards=root.locator('.landing-services .landing-card');
+    await expect(cards).toHaveCount(3);
+    expect(await cards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')))).toEqual(['digital-security','advanced-surveillance','k9'].map(slug=>'/'+locale+'/services/'+slug));
+    if(width>870)expect(await cards.first().evaluate(n=>n.clientHeight)).toBe(await cards.nth(1).evaluate(n=>n.clientHeight));
+    await expect(root.locator('.landing-news .landing-card')).toHaveCount(2);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const slides=root.locator('.landing-hero-dots button');
+    await slides.nth(2).click();await expect(slides.nth(2)).toHaveAttribute('aria-pressed','true');
+    await slides.first().click();await expect(slides.first()).toHaveAttribute('aria-pressed','true');
+    if(width<700)await page.locator('.nav-toggle').click();
+    await page.locator((width<700?'.mobile-nav':'.desktop-nav')+' a[href="#technologies"]').click();
+    await expect(page).toHaveURL(/#technologies$/);
+    await expect(root.locator('#technologies')).toBeInViewport();
+    const tabs=root.getByRole('tab');
+    await expect(tabs).toHaveCount(3);
+    await tabs.first().focus();await page.keyboard.press(locale==='ar'?'ArrowLeft':'ArrowRight');
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected','true');
+    await expect(root.getByRole('tabpanel').getByRole('link')).toHaveAttribute('href','/'+locale+'/services/advanced-surveillance');
+    await root.locator('.landing-contact a').click();
+    await expect(page).toHaveURL(new RegExp('/'+locale+'/contact$'));
+    await expect(root).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}

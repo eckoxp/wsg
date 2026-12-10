@@ -1,0 +1,56 @@
+/* Sincra-inspired service steps, isolated from the interior service listing. */
+.fin-home .fin-services.landing-services{background:#fff;padding-block:clamp(54px,5vw,83px)}
+.sincra-services-head{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:clamp(22px,4vw,70px);align-items:end;margin-block-end:clamp(32px,5.5vw,80px)}
+.sincra-services-head .fin-kicker{margin-bottom:17px;background:#fff;border-color:#10233a18;box-shadow:0 6px 15px #10233a08;padding:7px 17px;color:#213a57}
+.sincra-services-head h2{font-size:clamp(2.1rem,4.2vw,4.33rem);max-width:18ch;letter-spacing:-.05em}
+.sincra-services-head>p{color:var(--fin-muted);font-size:clamp(.96rem,1.21vw,1.15rem);line-height:1.63;max-width:34ch}
+.fin-home .sincra-services-grid.featured-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.45vw,22px);align-items:stretch}
+.fin-home .sincra-service-card.service-card{display:block;min-width:0;border:0;border-radius:14px;background:none;box-shadow:none;color:#10233a;text-decoration:none}
+.fin-home .sincra-service-card.service-card:hover{box-shadow:none;border:0}
+.sincra-service-surface{--sincra-top:#f2f6fc;--sincra-bottom:#d4e2f3;--sincra-ink:#315982;
+  height:100%;display:grid;grid-template-rows:auto minmax(120px,1fr) auto;
+  border:1px solid #173b5910;border-radius:14px;min-height:clamp(350px,35.4vw,510px);
+  padding:clamp(20px,2.12vw,31px);transform-origin:center top;
+  background:linear-gradient(180deg,var(--sincra-top),var(--sincra-bottom));
+  box-shadow:0 10px 22px #11284711;transition:box-shadow .35s var(--ease)}
+.sincra-service-card:hover .sincra-service-surface{box-shadow:0 14px 28px #1128471d}
+.sincra-service-card:nth-child(2) .sincra-service-surface{--sincra-top:#fcf8ed;--sincra-bottom:#efe0b9;--sincra-ink:#8a631f}
+.sincra-service-card:nth-child(3) .sincra-service-surface{--sincra-top:#f2f6f8;--sincra-bottom:#dce9e9;--sincra-ink:#376365}
+.sincra-service-number{justify-self:start;display:inline-flex;align-items:center;gap:5px;width:fit-content;padding:4px 15px;background:#fff;border:1px solid #173b5912;border-radius:99px;color:#10233a;font-size:.88rem;line-height:1.2;font-weight:650}
+.sincra-service-art{display:grid;place-items:center;min-height:145px}
+.sincra-icon-disc{display:grid;place-items:center;border-radius:50%;width:clamp(92px,8.7vw,126px);aspect-ratio:1;background:radial-gradient(circle at 43% 32%,#fff 45%,#f9fbfe 85%);border:1px solid #142b4810;box-shadow:0 3px 5px #fff6,inset 0 0 0 2px #fff;color:var(--sincra-ink);transition:scale .62s cubic-bezier(.18,1.17,.31,1),opacity .54s var(--ease)}
+.sincra-icon-disc svg{width:32%;height:auto;filter:drop-shadow(0 3px 4px color-mix(in srgb,var(--sincra-ink),transparent 67%));transition:transform .35s var(--ease)}
+.sincra-service-card:hover .sincra-icon-disc svg{transform:scale(1.11) rotate(-5deg)}
+.sincra-service-copy{display:grid;justify-items:center;gap:10px;text-align:center}
+.fin-home .sincra-service-copy h3{font-size:clamp(1.26rem,1.89vw,1.98rem);line-height:1.25}
+.sincra-service-copy p{color:#3c526a;font-size:clamp(.92rem,1.18vw,1.14rem);line-height:1.51;max-width:38ch}
+.sincra-service-copy h3,.sincra-service-copy p{transition:opacity .56s var(--ease),transform .56s var(--ease)}
+.sincra-service-copy p{transition-delay:.065s}
+.sincra-service-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:100px;border:1px solid #173b592b;color:#203f5e;background:#ffffff72;transition:background .27s,transform .27s var(--ease)}
+.sincra-service-card:hover .sincra-service-arrow{transform:translateY(-2px);background:#fff}
+.sincra-icon-disc[data-sincra-reveal=ready]{scale:0;opacity:0}
+.sincra-service-copy :is(h3,p)[data-sincra-reveal=ready]{opacity:0;transform:translateY(25px)}
+.sincra-service-card:focus-visible{z-index:5}
+.sincra-service-card:focus-visible .sincra-icon-disc[data-sincra-reveal]{scale:1;opacity:1}
+.sincra-service-card:focus-visible .sincra-service-copy :is(h3,p)[data-sincra-reveal]{opacity:1;transform:none}
+@media(max-width:870px){
+ .sincra-services-head{text-align:center;grid-template-columns:minmax(0,1fr);justify-items:center;gap:13px;margin-block-end:clamp(21px,4vw,34px)}
+ .sincra-services-head>p{max-width:42ch}
+ .fin-home .sincra-services-grid.featured-services{grid-template-columns:minmax(0,1fr);gap:18px;width:min(100%,630px);margin-inline:auto}
+ .sincra-service-surface{min-height:clamp(342px,95vw,400px);padding:17px 19px}
+ .sincra-service-art{min-height:134px}
+ .sincra-icon-disc{width:clamp(98px,29vw,118px)}
+ .sincra-service-copy h3{font-size:1.39rem}
+}
+@media(max-width:870px) and (min-height:590px) and (prefers-reduced-motion:no-preference){
+ .fin-home .sincra-service-card.service-card{position:sticky;inset-block-start:calc(var(--head) + 31px + var(--sincra-index)*14px);z-index:var(--sincra-layer)}
+ .fin-home .sincra-service-card.service-card:focus-visible{z-index:5}
+}
+@media(prefers-reduced-motion:reduce){
+ .sincra-icon-disc[data-sincra-reveal]{scale:1;opacity:1}
+ .sincra-service-copy :is(h3,p)[data-sincra-reveal]{opacity:1;transform:none}
+}
+@media(max-width:870px) and (min-height:590px) and (prefers-reduced-motion:no-preference){
+ .fin-home .sincra-services-grid.featured-services{display:block}
+ .fin-home .sincra-service-card.service-card:not(:last-child){margin-block-end:18px}
+}

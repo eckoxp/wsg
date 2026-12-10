@@ -1,0 +1,221 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/server/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum NewsState {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+  TRASHED
+}
+
+model Role {
+  key         String @id
+  description String
+  users       User[]
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  roleKey      String
+  role         Role       @relation(fields: [roleKey], references: [key])
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model News {
+  id           String            @id @default(cuid())
+  sourceKey    String?           @unique
+  state        NewsState         @default(DRAFT)
+  featured     Boolean           @default(false)
+  publishedAt  DateTime?
+  scheduledAt  DateTime?
+  trashedAt    DateTime?
+  cover        String?
+  gallery      String[]          @default([])
+  categoryId   String?
+  category     Category?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  translations NewsTranslation[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@index([state, publishedAt])
+  @@index([state, scheduledAt])
+  @@index([categoryId])
+}
+
+model NewsTranslation {
+  newsId         String
+  news           News   @relation(fields: [newsId], references: [id], onDelete: Cascade)
+  locale         String
+  slug           String
+  title          String
+  summary        String
+  body           String
+  seoTitle       String?
+  seoDescription String?
+  socialImage    String?
+
+  @@id([newsId, locale])
+  @@unique([locale, slug])
+}
+
+model Category {
+  id           String                @id @default(cuid())
+  sourceKey    String?               @unique
+  translations CategoryTranslation[]
+  news         News[]
+}
+
+model CategoryTranslation {
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  locale     String
+  slug       String
+  title      String
+
+  @@id([categoryId, locale])
+  @@unique([locale, slug])
+}
+
+model Service {
+  id           String               @id @default(cuid())
+  sourceKey    String?              @unique
+  active       Boolean              @default(true)
+  position     Int                  @default(0)
+  cover        String?
+  gallery      String[]             @default([])
+  translations ServiceTranslation[]
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  @@index([active, position])
+}
+
+model ServiceTranslation {
+  serviceId      String
+  service        Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  locale         String
+  slug           String
+  title          String
+  summary        String
+  body           String
+  seoTitle       String?
+  seoDescription String?
+  socialImage    String?
+
+  @@id([serviceId, locale])
+  @@unique([locale, slug])
+}
+
+model Page {
+  id           String            @id @default(cuid())
+  key          String            @unique
+  active       Boolean           @default(true)
+  cover        String?
+  translations PageTranslation[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model PageTranslation {
+  pageId         String
+  page           Page   @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  locale         String
+  slug           String
+  title          String
+  summary        String
+  body           String
+  seoTitle       String?
+  seoDescription String?
+  socialImage    String?
+
+  @@id([pageId, locale])
+  @@unique([locale, slug])
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  name      String
+  mime      String
+  size      Int
+  url       String
+  altAr     String   @default("")
+  altEn     String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  locale    String
+  name      String
+  company   String
+  email     String
+  phone     String
+  service   String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([readAt])
+}
+
+model SiteSettings {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model SeoMetadata {
+  id          String  @id @default(cuid())
+  locale      String
+  path        String
+  title       String
+  description String
+  socialImage String?
+  noIndex     Boolean @default(false)
+
+  @@unique([locale, path])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  target    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entity, target])
+}
+
+model Redirect {
+  from      String  @id
+  to        String
+  permanent Boolean @default(true)
+}
+
+model RateWindow {
+  key    String
+  window DateTime
+  count  Int      @default(0)
+
+  @@id([key, window])
+  @@index([window])
+}
