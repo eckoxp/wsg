@@ -1,0 +1,6 @@
+Peregrine Falcon In Flight by restore50
+https://sketchfab.com/3d-models/peregrine-falcon-in-flight-9edec05e5117454eb74373a6dfdc30e9
+Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+Adapted for Alwatan Guards: skeletal rig, wingbeat animation, geometry normalization, and web compression.
+
+Draco decoder: Google and contributors, Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).

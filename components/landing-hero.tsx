@@ -6,6 +6,7 @@ import Link from 'next/link';
 import {ArrowRight,Cctv,Fingerprint,PawPrint,Radio,ShieldCheck} from 'lucide-react';
 import {pathFor,tr,type Locale} from '@/lib/catalog';
 import {HeroWaveField} from './hero-wave-field';
+import {FalconOpening} from './falcon-opening';
 
 export function LandingHero({locale:l,name,intro}:{locale:Locale;name:string;intro:string}){
   const [selected,setSelected]=useState<number|null>(null);
@@ -58,6 +59,7 @@ export function LandingHero({locale:l,name,intro}:{locale:Locale;name:string;int
 
   return <section ref={root} id="top" className="hero-home landing-hero fin-hero" aria-labelledby="landing-title">
     <HeroWaveField/>
+    <FalconOpening locale={l}/>
     <div className="fin-shell fin-hero-content">
       <div className="fin-hero-copy">
         <h1 id="landing-title">{name}</h1>
@@ -89,5 +91,9 @@ export function LandingHero({locale:l,name,intro}:{locale:Locale;name:string;int
         </div>
       </div>
     </div>
+    <a className="falcon-landing" data-falcon-landing="" href="/falcon/credits.txt"
+      aria-label={tx("حقوق مجسّم الصقر", "Falcon model credits")}>
+      <Image src="/falcon/emblem.svg" width={164} height={184} alt="" unoptimized/>
+    </a>
   </section>;
 }

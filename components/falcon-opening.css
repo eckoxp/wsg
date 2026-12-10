@@ -1,0 +1,25 @@
+.falcon-opening[hidden]{display:none}
+.falcon-opening{position:fixed;inset:0;z-index:20000;pointer-events:none;isolation:isolate}
+.falcon-scrim{position:absolute;inset:0;pointer-events:auto;background:#fff}
+.falcon-wordmark,.falcon-seal{position:absolute;display:block;pointer-events:none;z-index:1;object-fit:contain;margin:0}
+.falcon-wordmark{width:min(258px,63vw);height:auto;inset:50% auto auto 50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 22px #e8b65242)}
+.falcon-seal{left:0;top:0;width:70px;height:auto;opacity:0;filter:drop-shadow(0 0 17px #e4b7657d)}
+.falcon-canvas{position:absolute;inset:0;z-index:2;opacity:0}
+.falcon-canvas canvas{display:block;width:100%;height:100%}
+.falcon-skip{position:absolute;z-index:4;pointer-events:auto;inset-inline-end:max(20px,env(safe-area-inset-right));inset-block-end:max(20px,env(safe-area-inset-bottom));border:1px solid #f0d18f7d;background:#0a1a30ef;color:#f3deae;padding:8px 17px;border-radius:999px;font:inherit;font-size:.86rem;min-height:44px;cursor:pointer}
+.falcon-skip:focus-visible,.falcon-landing:focus-visible{outline:2px solid #bc8a30;outline-offset:4px}
+.falcon-landing{position:absolute;left:50%;inset-block-start:min(calc(100svh - clamp(68px,10svh,98px)),calc(100% - 64px));translate:-50% -50%;z-index:4;width:clamp(58px,7.8vw,100px);aspect-ratio:163.51/184.45;isolation:isolate;direction:ltr;display:block;-webkit-tap-highlight-color:transparent}
+@media(max-width:699px){
+  .falcon-landing{
+    width:clamp(88px,26vw,116px);
+    inset-block-start:min(calc(100svh - max(90px,12svh)),calc(100% - 78px));
+  }
+}
+.falcon-landing[data-falcon-landing=pending]{opacity:0;visibility:hidden}
+.falcon-landing img{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 7px #72511148)}
+.falcon-landing::before{content:"";position:absolute;z-index:-1;inset:-35%;background:radial-gradient(ellipse,#f7c86c80 0%,#f6c16b24 44%,transparent 71%);pointer-events:none;opacity:0}
+.falcon-landing[data-falcon-landing=landed]::before{animation:falcon-gold-glow 1s ease-out both}
+.falcon-landing[data-falcon-landing=landed]::after{content:"";position:absolute;inset:0;mask:url('/falcon/emblem.svg') center/100% 100%;background:linear-gradient(108deg,transparent 40%,#fff5cdde 49%,transparent 58%) 100% 0/250% 100%;animation:falcon-metal 720ms ease-out both;pointer-events:none}
+@keyframes falcon-gold-glow{from{opacity:1;scale:.8}to{opacity:0;scale:1.18}}
+@keyframes falcon-metal{from{background-position:98% 0;opacity:.9}to{background-position:0 0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.falcon-opening{display:none!important}.falcon-landing:is([data-falcon-landing]){opacity:1;visibility:visible}.falcon-landing::before,.falcon-landing::after{animation:none!important}}
