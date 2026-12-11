@@ -2,9 +2,8 @@
 
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import {ArrowRight,Cctv,Fingerprint,PawPrint,Radio,ShieldCheck} from 'lucide-react';
-import {pathFor,tr,type Locale} from '@/lib/catalog';
+import {Cctv,Fingerprint,PawPrint,Radio,ShieldCheck} from 'lucide-react';
+import {tr,type Locale} from '@/lib/catalog';
 import {LandingHeroVideo} from './landing-hero-video';
 import {HeroWaveField} from './hero-wave-field';
 import {FalconOpening} from './falcon-opening';
@@ -68,9 +67,6 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
       <div className="fin-hero-copy">
         <h1 id="landing-title" className={hasLead?"fin-hero-headline":"fin-hero-intro"} aria-label={hasLead&&l==='ar'?lead:undefined}>{hasLead?tx('حلــــول أمنيــــة مخصّصــــة',lead):intro}</h1>
         {hasLead&&<p className="fin-hero-intro">{intro.slice(lead.length).trimStart()}</p>}
-        <div className="fin-hero-actions">
-          <Link className="button fin-primary" href={pathFor(l,'services')}>{tx('استكشف الخدمات','Explore services')}<ArrowRight className="arrow-forward" size={17}/></Link>
-        </div>
       </div>
       <div className="fin-person-stage" data-fin-entrance={portraitReady?'ready':undefined}>
         <div className="fin-portrait-halo" aria-hidden="true"/>

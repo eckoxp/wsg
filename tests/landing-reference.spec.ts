@@ -24,6 +24,7 @@ for(const [locale,width,height] of [['ar',1440,950],['ar',390,844],['en',1440,95
     await expect(nav).toBeVisible();
     await expect(nav.locator('a')).toHaveCount(5);
     await expect(nav.locator('a[href$="#technologies"]')).toHaveCount(0);
+    if(width<700){await page.keyboard.press('Escape');await expect(nav).toBeHidden();}
     await page.goto('/'+locale+'#technologies');
     await expect(page).toHaveURL(/#technologies$/);
     await expect(root.locator('#technologies')).toBeInViewport();

@@ -51,7 +51,7 @@ test('failed model falls back to the official mark',async({page})=>{
   await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','fallback');
   await expect(page.locator(overlay)).toBeHidden();
   await expect(page.locator(emblem)).toBeVisible();
-  await expect(page.locator('.fin-hero-actions a').first()).toBeVisible();
+  await expect(page.locator('#landing-title')).toBeVisible();
 });
 test('reduced motion does not request the 3D model',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});

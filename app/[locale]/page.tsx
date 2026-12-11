@@ -64,7 +64,7 @@ export default async function Home({params}:Props){
           <div><h2 id="fin-services-heading">{tx('حلول أمنية لاحتياجات حقيقية.','Security solutions for real needs.')}</h2></div>
           <p>{tx('الأمن الرقمي وتقنيات المراقبة ووحدات K9، لحماية المنشآت والأفراد والأصول.','Digital security, surveillance technology and K9 services for protecting facilities, people and assets.')}</p>
         </header>
-        <SincraServiceCards locale={l} services={serviceCards.map(({entry,id})=>({id,title:entry.title,summary:entry.summary,href:pathFor(l,'services/'+entry.slug)}))}/>
+        <SincraServiceCards locale={l} services={serviceCards.map(({entry,id})=>({id,title:entry.title,summary:entry.summary,image:entry.image,href:pathFor(l,'services/'+entry.slug)}))}/>
         <Link className="button fin-secondary fin-all-link" href={pathFor(l,'services')}>{tx('للمزيد','Learn more')}<ArrowRight className="arrow-forward" size={17}/></Link>
       </div>
     </section>}

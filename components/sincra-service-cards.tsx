@@ -1,12 +1,18 @@
 'use client';
 
 import {useEffect,useRef,type CSSProperties} from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {ArrowRight,Cctv,PawPrint,ShieldCheck} from 'lucide-react';
 import {tr,type Locale} from '@/lib/catalog';
 
-type Service={id:string;title:string;summary:string;href:string};
+type Service={id:string;title:string;summary:string;image?:string|null;href:string};
 const icons:Record<string,typeof ShieldCheck>={'digital-security':ShieldCheck,'advanced-surveillance':Cctv,k9:PawPrint};
+
+const backgroundImages:Record<string,string>={
+  'digital-security':'/source/wsg-digital-security-poster.webp',
+  'advanced-surveillance':'/source/wsg-advanced-surveillance-poster.webp',
+};
 
 export function SincraServiceCards({locale:l,services}:{locale:Locale;services:Service[]}){
   const rail=useRef<HTMLDivElement>(null);
@@ -74,11 +80,13 @@ export function SincraServiceCards({locale:l,services}:{locale:Locale;services:S
   },[count,l]);
 
   return <div className="sincra-services-grid featured-services" ref={rail}>
-    {services.map(({id,title,summary,href},index)=>{
+    {services.map(({id,title,summary,image,href},index)=>{
       const Icon=icons[id]||ShieldCheck;
+      const background=backgroundImages[id]??image;
       return <Link key={id} className="sincra-service-card landing-card service-card" href={href} aria-labelledby={'home-service-'+id}
         style={{'--sincra-index':index,'--sincra-layer':index+1} as CSSProperties}>
         <div className="sincra-service-surface">
+          {background&&<div className="sincra-service-image" aria-hidden="true"><Image src={background} alt="" fill sizes="(max-width: 700px) 90vw, (max-width: 870px) 630px, (max-width: 1440px) 30vw, 440px"/></div>}
           <span className="sincra-service-number" aria-hidden="true">{tr(l,'الخدمة','Service')} <bdi>{String(index+1).padStart(2,'0')}</bdi></span>
           <div className="sincra-service-art" aria-hidden="true"><div className="sincra-icon-disc"><Icon size={37} strokeWidth={1.85}/></div></div>
           <div className="sincra-service-copy">
