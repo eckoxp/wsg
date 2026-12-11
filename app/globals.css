@@ -155,3 +155,12 @@ html[lang=ar] .about-reference-copy h1{max-width:23ch;line-height:1.23}
 
 .footer-grid .footer-contact-method{display:flex;align-items:baseline;gap:7px}
 .footer-contact-method svg{color:var(--gold);flex:none;align-self:center}
+
+/* Dev preview only: use fonts installed on this device, never serve font files. */
+@font-face{font-family:"WSG Thmanyah Preview";src:local("thmanyahsans-Light"),local("thmanyah sans Light");font-style:normal;font-weight:300}
+@font-face{font-family:"WSG Thmanyah Preview";src:local("thmanyahsans-Regular"),local("thmanyah sans Regular");font-style:normal;font-weight:400}
+@font-face{font-family:"WSG Thmanyah Preview";src:local("thmanyahsans-Medium"),local("thmanyah sans Medium");font-style:normal;font-weight:500}
+@font-face{font-family:"WSG Thmanyah Preview";src:local("thmanyahsans-Bold"),local("thmanyah sans Bold");font-style:normal;font-weight:700}
+@font-face{font-family:"WSG Thmanyah Preview";src:local("thmanyahsans-Black"),local("thmanyah sans Black");font-style:normal;font-weight:900}
+html[data-local-typeface="thmanyah"] body:has(.wsg-public-main){font-family:"WSG Thmanyah Preview","Manrope Variable",Arial,sans-serif}
+html[lang=ar][data-local-typeface="thmanyah"] body:has(.wsg-public-main){font-family:"WSG Thmanyah Preview","IBM Plex Sans Arabic","Manrope Variable",Arial,sans-serif}

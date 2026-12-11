@@ -12,7 +12,7 @@ import {falconFirstPaintCSS,falconFirstPaintScript} from '@/lib/falcon-first-pai
 export const metadata:Metadata={metadataBase:new URL(siteOrigin()),icons:{icon:content.company.favicon||content.company.logo}};
 export default async function RootLayout({children}:{children:React.ReactNode}){
   const lang=(await headers()).get('x-wsg-lang')==='en'?'en':'ar';
-  return <html lang={lang} dir={lang==='ar'?'rtl':'ltr'} suppressHydrationWarning>
+  return <html lang={lang} dir={lang==='ar'?'rtl':'ltr'} data-local-typeface={process.env.NODE_ENV==='development'?'thmanyah':undefined} suppressHydrationWarning>
     <head>
       <style dangerouslySetInnerHTML={{__html:falconFirstPaintCSS}}/>
       {/* This tiny pre-paint guard must run synchronously. */}

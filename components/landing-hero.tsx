@@ -5,15 +5,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {ArrowRight,Cctv,Fingerprint,PawPrint,Radio,ShieldCheck} from 'lucide-react';
 import {pathFor,tr,type Locale} from '@/lib/catalog';
+import {LandingHeroVideo} from './landing-hero-video';
 import {HeroWaveField} from './hero-wave-field';
 import {FalconOpening} from './falcon-opening';
 
-export function LandingHero({locale:l,name,intro}:{locale:Locale;name:string;intro:string}){
+export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
   const [selected,setSelected]=useState<number|null>(null);
   const [portraitReady,setPortraitReady]=useState(false);
   const [portraitFallback,setPortraitFallback]=useState(false);
   const root=useRef<HTMLElement>(null);
   const tx=(ar:string,en:string)=>tr(l,ar,en);
+  const lead=tx('حلول أمنية مخصّصة','Tailored protection');
+  const hasLead=intro.startsWith(lead+' ');
   const chips=[
     {Icon:ShieldCheck,label:tx('الحراسات الأمنية','Security guarding')},
     {Icon:Cctv,label:tx('تقنيات المراقبة','Surveillance technology')},
@@ -59,14 +62,14 @@ export function LandingHero({locale:l,name,intro}:{locale:Locale;name:string;int
 
   return <section ref={root} id="top" className="hero-home landing-hero fin-hero" aria-labelledby="landing-title">
     <HeroWaveField/>
+    <LandingHeroVideo/>
     <FalconOpening locale={l}/>
     <div className="fin-shell fin-hero-content">
       <div className="fin-hero-copy">
-        <h1 id="landing-title">{name}</h1>
-        <p className="fin-hero-intro">{intro}</p>
+        <h1 id="landing-title" className={hasLead?"fin-hero-headline":"fin-hero-intro"} aria-label={hasLead&&l==='ar'?lead:undefined}>{hasLead?tx('حلــــول أمنيــــة مخصّصــــة',lead):intro}</h1>
+        {hasLead&&<p className="fin-hero-intro">{intro.slice(lead.length).trimStart()}</p>}
         <div className="fin-hero-actions">
-          <Link className="button fin-primary" href={pathFor(l,'contact')}>{tx('اطلب الخدمة الآن','Request a service')}<ArrowRight className="arrow-forward" size={17}/></Link>
-          <Link className="button fin-secondary" href={pathFor(l,'services')}>{tx('استكشف الخدمات','Explore services')}<ArrowRight className="arrow-forward" size={17}/></Link>
+          <Link className="button fin-primary" href={pathFor(l,'services')}>{tx('استكشف الخدمات','Explore services')}<ArrowRight className="arrow-forward" size={17}/></Link>
         </div>
       </div>
       <div className="fin-person-stage" data-fin-entrance={portraitReady?'ready':undefined}>

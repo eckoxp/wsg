@@ -14,8 +14,15 @@ for(const [l,width] of [['ar',1440],['en',1440],['ar',390],['en',360]] as const)
     expect(guard&&heading).toBeTruthy();
     if(guard&&heading)expect(Math.abs((guard.x+guard.width/2)-(heading.x+heading.width/2))).toBeLessThan(5);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await hero.locator('.fin-hero-actions a').first().click();
-    await expect(page).toHaveURL(new RegExp('/'+l+'/contact$'));
+    const actions=hero.locator('.fin-hero-actions a');
+    await expect(actions).toHaveCount(1);
+    await expect(actions).toHaveText(l==='ar'?'استكشف الخدمات':'Explore services');
+    const cta=await actions.boundingBox();
+    expect(cta).not.toBeNull();
+    expect(Math.abs(cta!.x+cta!.width/2-width/2)).toBeLessThan(2);
+    await expect(actions).toHaveCSS('background-image',/rgb\(244, 220, 157\).*rgb\(206, 170, 93\)/);
+    await actions.click();
+    await expect(page).toHaveURL(new RegExp('/'+l+'/services$'));
   });
 }
 test('native scroll regathers the badges and returns them on reversal',async({page})=>{

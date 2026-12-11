@@ -65,23 +65,21 @@ export function Header({locale:l,company}:{locale:Locale;company:{name:{ar:strin
   const links=[
     ['',tr(l,'الرئيسية','Home')],['about',tr(l,'عن الشركة','About us')],
     ['services',tr(l,'خدماتنا','Our services')],['news',tr(l,'الأخبار','News')],
-    ['#technologies',tr(l,'التقنيات','Technology')],['contact',tr(l,'تواصل معنا','Contact us')],
+    ['contact',tr(l,'تواصل معنا','Contact us')],
   ];
-  const destination=(path:string)=>path.startsWith('#')?(home?'':pathFor(l))+path:pathFor(l,path);
   const other=l==='ar'?'en':'ar';
   const alternate=pathname?.replace(/^\/(ar|en)(?=\/|$)/,'/'+other)||'/'+other;
   return <header ref={header} data-tech-hero={home&&overTech?"true":undefined} data-past-hero={pastHero?"true":undefined} data-menu-open={open?"true":undefined} className={'site-header wsg-site-nav'+(solid||open?' solid':'')+(hidden&&!open&&!overTech?' retract':'')}>
     <div className="shell nav-shell">
       <Link href={pathFor(l)} className="brand" aria-label={company.name[l]} onClick={()=>setOpen(false)}><Image src={publicWordmark} alt={company.name[l]} width={146} height={57} priority unoptimized/></Link>
-      <nav aria-label={tr(l,'القائمة الرئيسية','Main navigation')} className="desktop-nav">{links.map(([path,title])=>{const dest=destination(path),active=path?pathname===dest||pathname?.startsWith(dest+'/'):pathname===dest;if(path.startsWith('#'))return <a key={path} href={dest}>{title}</a>;return <Link key={path} href={dest} aria-current={active?'page':undefined}>{title}{active&&<motion.span layoutId="active" transition={reduced?{duration:0}:{duration:.32}}/>}</Link>;})}</nav>
+      <nav aria-label={tr(l,'القائمة الرئيسية','Main navigation')} className="desktop-nav">{links.map(([path,title])=>{const dest=pathFor(l,path),active=path?pathname===dest||pathname?.startsWith(dest+'/'):pathname===dest;return <Link key={path} href={dest} aria-current={active?'page':undefined}>{title}{active&&<motion.span layoutId="active" transition={reduced?{duration:0}:{duration:.32}}/>}</Link>;})}</nav>
       <div className="nav-actions"><a href={alternate} onClick={e=>{const a=document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="'+(other==='ar'?'ar-SA':'en')+'"]');if(a){const u=new URL(a.href);if(u.pathname.startsWith('/'+other)){e.preventDefault();window.location.assign(u.pathname);}}}} className="switch"  lang={other} aria-label={l==='ar'?'English':'العربية'}>{other.toUpperCase()}</a><Link href={pathFor(l,'contact')} className="button nav-contact">{tr(l,'اطلب الخدمة','Request a service')}<Phone size={15}/></Link>
         <button ref={toggle} className="nav-toggle" type="button" aria-expanded={open} aria-controls="mobile-navigation" aria-label={tr(l,open?'إغلاق القائمة':'فتح القائمة',open?'Close menu':'Open menu')} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div>
     </div>
     <AnimatePresence>{open&&<motion.nav id="mobile-navigation" className="mobile-nav" data-lenis-prevent aria-label={tr(l,'قائمة الجوال','Mobile navigation')} initial={reduced?false:{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:reduced?0:.24}}>
       <div className="shell">{links.map(([p,title],i)=>{
         const row=<><small>{String(i+1).padStart(2,'0')}</small>{title}<ArrowUpRight size={22}/></>;
-        if(p.startsWith('#'))return <a key={p} href={destination(p)} onClick={()=>setOpen(false)}>{row}</a>;
-        return <Link ref={i===0?first:undefined} key={p} href={destination(p)} onClick={()=>setOpen(false)}>{row}</Link>;
+        return <Link ref={i===0?first:undefined} key={p} href={pathFor(l,p)} onClick={()=>setOpen(false)}>{row}</Link>;
       })}</div>
     </motion.nav>}</AnimatePresence>
   </header>;

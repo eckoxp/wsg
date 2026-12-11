@@ -33,7 +33,7 @@ export default async function Home({params}:Props){
   const displayNews=news.slice(0,3);
   return <div className="wsg-landing fin-home">
     <JsonLd data={organization(l,c)}/>
-    <LandingHero locale={l} name={c.name[l]} intro={c.description?.[l]||c.tagline[l]}/>
+    <LandingHero locale={l} intro={c.description?.[l]||c.tagline[l]}/>
     <a className="fin-floating-whatsapp" href="https://wa.me/0559777222" target="_blank" rel="noopener noreferrer"
       aria-label={tx('تواصل عبر واتساب','Chat on WhatsApp')}>
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.94 9.94 0 0 0-8.6 14.91L2 22l5.23-1.37A9.98 9.98 0 1 0 12.03 2Zm0 18.23a8.25 8.25 0 0 1-4.21-1.16l-.31-.18-3.11.82.83-3.03-.2-.32a8.3 8.3 0 1 1 7 3.87ZM16.58 14c-.25-.12-1.48-.73-1.71-.81-.23-.09-.4-.13-.57.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.73-.65-1.23-1.46-1.37-1.71-.15-.25-.02-.39.11-.51.11-.12.25-.29.38-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.08s.89 2.41 1.02 2.58c.12.17 1.76 2.69 4.27 3.77.59.26 1.05.41 1.42.53.6.19 1.14.16 1.58.1.48-.08 1.47-.61 1.68-1.19.21-.58.21-1.08.15-1.18-.07-.11-.23-.17-.48-.3Z"/></svg>
