@@ -90,9 +90,8 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
         </div>
       </div>
     </div>
-    <a className="falcon-landing" data-falcon-landing="" href="/falcon/credits.txt"
-      aria-label={tx("حقوق مجسّم الصقر", "Falcon model credits")}>
+    <div className="falcon-landing" data-falcon-landing="" aria-hidden="true">
       <Image src="/falcon/emblem.svg" width={164} height={184} alt="" unoptimized/>
-    </a>
+    </div>
   </section>;
 }

@@ -5,55 +5,59 @@ const emblem='[data-falcon-landing]';
 const overlay='.falcon-opening';
 
 for(const {locale,width,height} of [{locale:'ar',width:1440,height:900},{locale:'en',width:390,height:844}]){
-  test(`falcon plays and lands once per tab: ${locale} ${width}`,async({page})=>{
+  test(`emblem moves from the loading screen and lands once per tab: ${locale} ${width}`,async({page})=>{
     await page.setViewportSize({width,height});
-    const errors:string[]=[];
+    const errors:string[]=[], modelRequests:string[]=[];
     page.on('pageerror',e=>errors.push(e.message));
-    page.on('console',m=>{if(m.type()==='error'&&/three|shader|webgl/i.test(m.text()))errors.push(m.text());});
+    page.on('request',r=>{if(/peregrine\.glb|falcon-scene|draco_decoder/.test(r.url()))modelRequests.push(r.url());});
     await page.goto('/'+locale,{waitUntil:'domcontentloaded'});
-    await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','playing');
-    await expect(page.locator(overlay+' canvas')).toHaveCount(1);
-    const started=Date.now();
-    await expect(page.locator(overlay)).toHaveAttribute('data-falcon-phase','perched',{timeout:8500});
-    await expect(page.locator(overlay+' canvas')).toBeVisible();
-    await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','landed',{timeout:11000});
-    expect(Date.now()-started).toBeGreaterThan(6900);
-    expect(Date.now()-started).toBeLessThan(9400);
-    await expect(page.locator(overlay)).toBeHidden();
-    await expect(page.locator(overlay+' canvas')).toHaveCount(0);
+    const layer=page.locator(overlay), seal=layer.locator('[data-falcon-seal]');
+    await expect(layer).toHaveAttribute('data-falcon-state','playing');
+    await expect(layer.locator('canvas')).toHaveCount(0);
+    const position=()=>seal.evaluate(el=>el.getBoundingClientRect().y);
+    const initial=await position();
+    await expect.poll(()=>layer.locator('[data-falcon-wordmark]').evaluate(el=>{
+      const clip=getComputedStyle(el).clipPath;
+      return Number(clip.match(/inset\(0px ([\d.]+)%/)?.[1]??0);
+    }),{timeout:800,intervals:[30,40,50]}).toBeGreaterThan(37);
+    expect(Math.abs((await position())-initial)).toBeLessThan(3);
+    await expect.poll(position,{timeout:1700,intervals:[50,80,100]}).toBeGreaterThan(initial+45);
+    await expect(layer).toHaveAttribute('data-falcon-state','landed');
+    await expect(layer).toBeHidden();
     const rect=await page.locator(emblem).boundingBox();
     expect(rect).not.toBeNull();
     expect(Math.abs(rect!.x+rect!.width/2-width/2)).toBeLessThan(2);
     expect(rect!.y+rect!.height).toBeLessThan(height);
     expect(rect!.width).toBeCloseTo(width<700?width*.26:100,0);
-    expect(errors).toEqual([]);
-    const requests:string[]=[];
-    page.on('request',r=>{if(r.url().includes('peregrine.glb'))requests.push(r.url());});
     await page.reload({waitUntil:'networkidle'});
-    await expect(page.locator(overlay)).toBeHidden();
+    await expect(layer).toBeHidden();
     await expect(page.locator(emblem)).toBeVisible();
-    expect(requests).toEqual([]);
+    expect(modelRequests).toEqual([]);
+    expect(errors).toEqual([]);
   });
 }
-test('intro has no visible skip button; Escape aborts pending media',async({page})=>{
-  await page.route(/\/falcon\/peregrine\.glb(?:\?.*)?$/,async r=>{await new Promise(resolve=>setTimeout(resolve,3500));await r.abort().catch(()=>{});});
-  await page.goto('/ar',{waitUntil:'domcontentloaded'});
-  await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','loading');
-  await expect(page.locator(overlay+' button')).toHaveCount(0);
-  await page.keyboard.press('Escape');
-  await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','skipped');
-  await expect(page.locator(emblem)).toBeVisible();
-  await expect(page.locator(overlay+' canvas')).toHaveCount(0);
+test('intro has no visible skip button; Escape aborts a pending logo',async({page})=>{
+  let unblock=()=>{};
+  const gate=new Promise<void>(resolve=>{unblock=resolve;});
+  await page.route('**/falcon/emblem.svg',async route=>{await gate;await route.continue();});
+  try{
+    await page.goto('/ar',{waitUntil:'domcontentloaded'});
+    await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','loading');
+    await expect(page.locator(overlay+' button')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','skipped');
+    await expect(page.locator(emblem)).toBeVisible();
+  }finally{unblock();}
 });
-test('failed model falls back to the official mark',async({page})=>{
-  await page.route(/\/falcon\/peregrine\.glb(?:\?.*)?$/,r=>r.abort());
+test('failed loading-screen logo falls back to the emblem in the hero',async({page})=>{
+  await page.route('**/source/wsg-wordmark-transparent.png',route=>route.abort());
   await page.goto('/en',{waitUntil:'domcontentloaded'});
   await expect(page.locator(overlay)).toHaveAttribute('data-falcon-state','fallback');
   await expect(page.locator(overlay)).toBeHidden();
   await expect(page.locator(emblem)).toBeVisible();
   await expect(page.locator('#landing-title')).toBeVisible();
 });
-test('reduced motion does not request the 3D model',async({page})=>{
+test('reduced motion shows the static emblem without the opening',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   const media:string[]=[];
   page.on('request',r=>{if(r.url().includes('peregrine.glb'))media.push(r.url());});
