@@ -43,3 +43,12 @@ body .site-header.wsg-site-nav[data-menu-open=true]{background:#10233a;backdrop-
  .site-header.wsg-site-nav{--wsg-nav-height:58px}
  .wsg-site-nav .brand img{height:44px;width:116px}
 }
+
+@media(max-width:700px){
+ body:has(.fin-home) .wsg-site-nav .brand img{width:clamp(114px,34vw,145px);height:46px}
+ body:has(.fin-home) .wsg-site-nav .nav-actions{gap:7px}
+ body:has(.fin-home) .wsg-site-nav .switch{position:relative}
+ body:has(.fin-home) .wsg-site-nav .switch::after{
+  content:"";position:absolute;inset-inline-end:0;height:18px;width:1px;background:currentColor;opacity:.25
+ }
+}
