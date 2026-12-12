@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect,useRef,useState,type CSSProperties} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import Image from 'next/image';
 import {Cctv,Fingerprint,PawPrint,Radio,ShieldCheck} from 'lucide-react';
 import {tr,type Locale} from '@/lib/catalog';
@@ -9,6 +9,7 @@ import {HeroWaveField} from './hero-wave-field';
 import {FalconOpening} from './falcon-opening';
 
 export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
+  const featureGoldId=useId();
   const [selected,setSelected]=useState<number|null>(null);
   const [portraitReady,setPortraitReady]=useState(false);
   const [portraitFallback,setPortraitFallback]=useState(false);
@@ -35,7 +36,6 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
         if(attempt!==generation||reduce.matches)return;
         gsap.registerPlugin(ScrollTrigger);
         const guard=host.querySelector('[data-fin-guard]');
-        const orbit=host.querySelectorAll<HTMLElement>('[data-fin-orbit]');
         const back=host.querySelector('[data-fin-back]');
         const fronts=host.querySelectorAll('[data-fin-front]');
         if(!guard||!back||!fronts.length)return;
@@ -48,8 +48,6 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
             .to(back,{x:()=>-Math.min(window.innerWidth*.135,183),scale:1.055,duration:1,ease:'sine.inOut'},0)
             .to(fronts[0],{x:()=>Math.min(window.innerWidth*.40,540),opacity:.82,duration:1,ease:'sine.inOut'},0);
           if(fronts[1])tl.to(fronts[1],{x:()=>-Math.min(window.innerWidth*.074,100),opacity:.78,duration:1,ease:'sine.inOut'},0);
-          tl.to(orbit,{x:(_,el:HTMLElement)=>{const n=Number(el.dataset.side)||1;return -n*(mobile()?19:105);},
-            y:(i:number)=>i===0?(mobile()?-7:-56):i%2?12:-5,opacity:(i:number)=>i===4?.55:.88,stagger:.018,duration:.34},.14);
         },host);
         host.dataset.finMotion='true';
         cleanup=()=>{ctx.revert();delete host.dataset.finMotion;};
@@ -59,7 +57,8 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
     return()=>{++generation;reduce.removeEventListener('change',sync);cleanup();};
   },[l]);
 
-  return <section ref={root} id="top" className="hero-home landing-hero fin-hero" aria-labelledby="landing-title">
+  return <>
+  <section ref={root} id="top" className="hero-home landing-hero fin-hero" aria-labelledby="landing-title">
     <HeroWaveField/>
     <LandingHeroVideo/>
     <FalconOpening locale={l}/>
@@ -79,18 +78,21 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
         </div>
         <div className="fin-cloud fin-cloud-front fin-cloud-one" data-fin-front aria-hidden="true"/>
         <div className="fin-cloud fin-cloud-front fin-cloud-two" data-fin-front aria-hidden="true"/>
-        <div className="fin-orbit-controls landing-hero-dots" role="group" aria-label={tx('مجالات الحماية','Areas of protection')}>
-          {chips.map(({Icon,label},i)=><div key={label} className="fin-orbit-chip" data-fin-orbit data-side={i%2===0?-1:1}
-            style={{'--fin-i':i} as CSSProperties}>
-            <button type="button" className="fin-float-chip" aria-pressed={selected===i} aria-label={label} onClick={()=>setSelected(selected===i?null:i)}>
-              <span className="fin-chip-icon"><Icon strokeWidth={1.55} aria-hidden="true"/></span><span>{label}</span>
-            </button>
-          </div>)}
-        </div>
       </div>
     </div>
     <div className="falcon-landing" data-falcon-landing="" aria-hidden="true">
-      <Image src="/falcon/emblem.svg" width={164} height={184} alt="" unoptimized/>
+      <Image src="/falcon/emblem-navy.svg" width={164} height={184} alt="" unoptimized/>
     </div>
-  </section>;
+  <div className="fin-hero-features fin-shell" role="group" aria-label={tx('مجالات الحماية','Areas of protection')}>
+    {chips.map(({Icon,label},i)=><button key={label} type="button" className="fin-hero-feature"
+      aria-pressed={selected===i} onClick={()=>setSelected(selected===i?null:i)}>
+      <Icon strokeWidth={1.55} aria-hidden="true" stroke={`url(#${featureGoldId}-${i}) #86631d`}>
+        <defs><linearGradient id={`${featureGoldId}-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+          <stop stopColor="#79551a"/><stop offset="48%" stopColor="#c8a24a"/><stop offset="100%" stopColor="#86631d"/>
+        </linearGradient></defs>
+      </Icon><span>{label}</span>
+    </button>)}
+  </div>
+  </section>
+  </>;
 }

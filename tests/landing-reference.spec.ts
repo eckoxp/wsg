@@ -16,7 +16,17 @@ for(const [locale,width,height] of [['ar',1440,950],['ar',390,844],['en',1440,95
     if(width>870)expect(await cards.first().evaluate(n=>n.clientHeight)).toBe(await cards.nth(1).evaluate(n=>n.clientHeight));
     await expect(root.locator('.landing-news .landing-card')).toHaveCount(2);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const slides=root.locator('.landing-hero-dots button');
+    const strip=root.locator('.fin-hero > .fin-hero-features');
+    const slides=strip.locator('button');
+    await expect(slides).toHaveCount(5);
+    const rows=await slides.evaluateAll(nodes=>nodes.map(e=>Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(rows).size).toBe(1);
+    const heroBox=await root.locator('.fin-hero').boundingBox(), featureBox=await strip.boundingBox();
+    expect(heroBox&&featureBox).toBeTruthy();
+    if(heroBox&&featureBox){
+      expect(heroBox.height).toBeCloseTo(height,0);
+      expect(featureBox.y+featureBox.height).toBeLessThanOrEqual(heroBox.y+heroBox.height+.5);
+    }
     await slides.nth(2).click();await expect(slides.nth(2)).toHaveAttribute('aria-pressed','true');
     await slides.first().click();await expect(slides.first()).toHaveAttribute('aria-pressed','true');
     const nav=page.locator(width<700?'.mobile-nav':'.desktop-nav');

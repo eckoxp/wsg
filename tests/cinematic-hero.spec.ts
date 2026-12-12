@@ -8,7 +8,7 @@ for(const [l,width] of [['ar',1440],['en',1440],['ar',390],['en',360]] as const)
     await expect(hero.locator('h1')).toBeVisible();
     const portrait=hero.locator('.fin-guard-photo');
     await expect.poll(()=>portrait.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBeTruthy();
-    await expect(hero.locator('[data-fin-orbit]')).toHaveCount(5);
+    await expect(page.locator('.fin-hero > .fin-hero-features button')).toHaveCount(5);
     await expect(hero).not.toHaveAttribute('data-fin-motion','true');
     const guard=await portrait.boundingBox(),heading=await hero.locator('h1').boundingBox();
     expect(guard&&heading).toBeTruthy();
@@ -18,7 +18,7 @@ for(const [l,width] of [['ar',1440],['en',1440],['ar',390],['en',360]] as const)
     await expect(page.locator('.desktop-nav a[href="/'+l+'/services"]')).toHaveCount(1);
   });
 }
-test('native scroll regathers the badges and returns them on reversal',async({page})=>{
+test('native scroll moves the clouds and returns them on reversal',async({page})=>{
   await page.setViewportSize({width:1440,height:900});await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/ar');const hero=page.locator('.fin-hero');await expect(hero).toHaveAttribute('data-fin-motion','true');
   const layer=hero.locator('[data-fin-back]');

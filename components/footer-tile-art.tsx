@@ -17,7 +17,7 @@ export function FooterTileArt(){
     const clear=(tile=active)=>{
       if(!tile)return;
       delete tile.dataset.ctaNear;
-      for(const key of ['--cta-x','--cta-y','--cta-rx','--cta-ry','--cta-lift','--cta-glint'])tile.style.removeProperty(key);
+      for(const key of ['--cta-rx','--cta-ry','--cta-lift'])tile.style.removeProperty(key);
     };
     const reset=()=>{cancelAnimationFrame(frame);frame=0;clear();active=undefined;};
     const paint=()=>{
@@ -28,7 +28,7 @@ export function FooterTileArt(){
       tiles.forEach((tile,i)=>{
         // Compute distance from resting tile bounds so tilt never feeds back
         // into hit testing. The existing fan rotation stays in CSS.
-        const left=rect.left+tile.offsetLeft,top=rect.top+tile.offsetTop+tile.offsetHeight*(i===1?-.04:.10);
+        const left=rect.left+tile.offsetLeft,top=rect.top+tile.offsetTop+tile.offsetHeight*(i===1?0:.10);
         const u=(x-left)/tile.offsetWidth,v=(y-top)/tile.offsetHeight;
         const dx=(u-constrain(u,0,1))*tile.offsetWidth,dy=(v-constrain(v,0,1))*tile.offsetHeight;
         const d=Math.hypot(dx,dy);
@@ -37,12 +37,9 @@ export function FooterTileArt(){
       if(next!==active){clear();active=next;}
       if(!next)return;
       const power=1-nearest/34,u=constrain(rx,0,1),v=constrain(ry,0,1);
-      next.style.setProperty('--cta-x',u*100+'%');
-      next.style.setProperty('--cta-y',v*100+'%');
       next.style.setProperty('--cta-rx',(0.5-v)*8*power+'deg');
       next.style.setProperty('--cta-ry',(u-0.5)*9*power+'deg');
       next.style.setProperty('--cta-lift',-6*power+'px');
-      next.style.setProperty('--cta-glint',String(.68*power));
       next.dataset.ctaNear='true';
     };
     const move=(e:PointerEvent)=>{
