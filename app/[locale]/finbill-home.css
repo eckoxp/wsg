@@ -156,6 +156,7 @@ html[dir=rtl] .fin-cta-art::after{transform:scaleX(-1)}
  .fin-hero-content{padding-block-start:115px}
  .fin-hero-video-layer::after{background:linear-gradient(180deg,#08162ccd 0%,#10233aa3 25%,#10233a54 44%,#a7b4c47d 56%,#f7f8fbdc 71%,var(--fin-bg) 88%)}
  .fin-hero-copy{padding-inline:0}
+ html[lang=ar] .fin-hero-headline{font-size:clamp(1.95rem,9.25vw,2.8rem)}
  .fin-hero-intro{margin-block:10px 19px}
  .fin-person-stage{height:clamp(334px,52svh,478px);margin-top:24px}
  .fin-guard-motion{inset:-53px 9% -10%}

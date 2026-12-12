@@ -8,7 +8,7 @@
 @media(max-width:699px){
   .falcon-landing{
     width:clamp(88px,26vw,116px);
-    inset-block-start:min(calc(100svh - max(90px,12svh)),calc(100% - 78px));
+    inset-block-start:clamp(clamp(530px,145vw,630px),calc(100svh - max(194px,24svh)),min(690px,calc(100% - 85px)));
   }
 }
 .falcon-landing[data-falcon-landing=pending]{opacity:0;visibility:hidden}
