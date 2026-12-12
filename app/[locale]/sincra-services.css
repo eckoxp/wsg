@@ -8,7 +8,7 @@
 .fin-home .sincra-service-card.service-card{display:block;min-width:0;border:0;border-radius:14px;background:none;box-shadow:none;color:#10233a;text-decoration:none}
 .fin-home .sincra-service-card.service-card:hover{box-shadow:none;border:0}
 .sincra-service-surface{--sincra-top:#f2f6fc;--sincra-bottom:#d4e2f3;--sincra-ink:#315982;--sincra-pad-block:clamp(20px,2.12vw,31px);--sincra-pad-inline:var(--sincra-pad-block);--sincra-image-opacity:.26;
-  position:relative;isolation:isolate;height:100%;display:grid;grid-template-rows:auto minmax(120px,1fr) auto;
+  position:relative;isolation:isolate;height:100%;display:grid;grid-template-rows:27px minmax(120px,1fr) auto;
   border:1px solid #173b5910;border-radius:14px;min-height:clamp(350px,35.4vw,510px);
   padding:var(--sincra-pad-block) var(--sincra-pad-inline);transform-origin:center top;
   background:linear-gradient(180deg,var(--sincra-top),var(--sincra-bottom));
@@ -28,8 +28,14 @@
   opacity:var(--sincra-image-opacity);mix-blend-mode:luminosity;
 }
 .sincra-service-image img{object-fit:cover;object-position:center 38%;filter:grayscale(1)}
-.sincra-service-number{justify-self:start;display:inline-flex;align-items:center;gap:5px;width:fit-content;padding:4px 15px;background:#fff;border:1px solid #173b5912;border-radius:99px;color:#10233a;font-size:.88rem;line-height:1.2;font-weight:650}
-.sincra-service-art{display:grid;place-items:center;min-height:145px}
+.sincra-service-number{
+ position:absolute;inset-block-start:12px;inset-inline-start:var(--sincra-pad-inline);
+ font-family:"Manrope Variable",sans-serif;font-weight:800;font-size:clamp(7.4rem,13.2vw,13rem);
+ line-height:1;color:#ffffff1c;pointer-events:none;user-select:none;
+}
+.sincra-service-card:nth-child(2) .sincra-service-number{color:#825c201f}
+.sincra-service-art{grid-row:2;display:grid;place-items:center;min-height:145px}
+.sincra-service-copy{grid-row:3}
 .sincra-icon-disc{display:grid;place-items:center;border-radius:50%;width:clamp(92px,8.7vw,126px);aspect-ratio:1;background:radial-gradient(circle at 43% 32%,#fff 45%,#f9fbfe 85%);border:1px solid #142b4810;box-shadow:0 3px 5px #fff6,inset 0 0 0 2px #fff;color:var(--sincra-ink);transition:scale .62s cubic-bezier(.18,1.17,.31,1),opacity .54s var(--ease)}
 .sincra-icon-disc svg{width:32%;height:auto;filter:drop-shadow(0 3px 4px color-mix(in srgb,var(--sincra-ink),transparent 67%));transition:transform .35s var(--ease)}
 .sincra-service-card:hover .sincra-icon-disc svg{transform:scale(1.11) rotate(-5deg)}

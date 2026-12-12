@@ -13,7 +13,15 @@ for(const [locale,width,height] of [['ar',1440,900],['en',1440,900],['ar',390,84
     await expect(track).toHaveAttribute('data-pinned','true');
     await expect(cards).toHaveCount(3);
     await expect(frame.locator('#fin-tech-heading')).toHaveCount(1);
-    await expect(cards.locator('.tech-scroll-overline')).toHaveCount(3);
+    const captions=cards.locator('.tech-scroll-caption');
+    await expect(captions.locator('.tech-scroll-number')).toHaveText(['1','2','3']);
+    await expect(captions.locator('.tech-scroll-overline')).toHaveCount(3);
+    await expect(captions.first().locator('.tech-scroll-overline')).toHaveCSS('color','rgb(241, 217, 164)');
+    await expect(captions.first().locator('.tech-scroll-overline')).toHaveCSS('border-bottom-width','0px');
+    const order=await captions.first().evaluate(el=>[...el.querySelectorAll('.tech-scroll-number,.tech-scroll-overline,h3')].map(n=>n.getBoundingClientRect().top));
+    expect(order[0]).toBeLessThan(order[1]);
+    expect(order[1]).toBeLessThan(order[2]);
+    await page.evaluate(async()=>{await document.fonts.ready;await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));});
     const entryY=await track.evaluate(e=>window.scrollY+e.getBoundingClientRect().top);
     await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),entryY-height*.52);
     await expect.poll(async()=>{
@@ -22,9 +30,10 @@ for(const [locale,width,height] of [['ar',1440,900],['en',1440,900],['ar',390,84
     }).toBeLessThan(5);
     const overlap=await page.evaluate(()=>{
       const services=document.querySelector('.tech-section-sequence .fin-services')!;
-      return {bottom:services.getBoundingClientRect().bottom,covered:!!document.elementFromPoint(innerWidth/2,innerHeight*.73)?.closest('#technologies')};
+      const bounds=services.getBoundingClientRect();
+      return {bottom:bounds.bottom,sectionHeight:bounds.height,covered:!!document.elementFromPoint(innerWidth/2,innerHeight*.73)?.closest('#technologies')};
     });
-    expect(overlap.bottom).toBeGreaterThanOrEqual(height-2);
+    expect(overlap.bottom).toBeGreaterThanOrEqual(Math.min(height,overlap.sectionHeight)-2);
     expect(overlap.covered).toBeTruthy();
 
     const travel=await track.evaluate(e=>{

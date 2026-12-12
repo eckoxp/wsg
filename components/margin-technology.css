@@ -51,8 +51,13 @@ html[lang=ar] .fin-technology .tech-scroll-caption h3{line-height:1.22;letter-sp
   color:#edf3fb;line-height:1.62;max-width:47ch;font-size:clamp(.9rem,1.4vw,1.16rem);margin-block:10px 17px;
 }
 html[dir=rtl] .tech-scroll-caption p{margin-left:auto}
+.tech-scroll-number{
+  display:block;width:fit-content;margin-block-end:5px;
+  color:#ffffffa8;font-family:"Manrope Variable",sans-serif;
+  font-size:clamp(.75rem,1vw,.9rem);line-height:1.2;font-weight:600;
+}
 .tech-scroll-caption .tech-scroll-overline{
-  color:#f1d9a4;font-size:clamp(.78rem,1.05vw,.94rem);font-weight:450;
+  color:#f1d9a4;font-size:clamp(.78rem,1.05vw,.94rem);font-weight:500;
   margin-block:0 7px;letter-spacing:.015em;
 }
 .tech-scroll-link{

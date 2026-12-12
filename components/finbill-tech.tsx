@@ -143,6 +143,7 @@ export function FinbillTechnology({locale:l,items,heading,intro}:{locale:Locale;
             alt="" fill sizes="100vw"
             loading="lazy"/>}
           <div className="tech-scroll-caption">
+            <span className="tech-scroll-number" aria-hidden="true">{i+1}</span>
             <p className="tech-scroll-overline" aria-hidden="true">{heading}</p>
             <h3>{entry.title}</h3>
             <p>{entry.summary}</p>
