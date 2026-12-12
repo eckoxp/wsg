@@ -259,7 +259,7 @@ html[lang=ar] .wsg-public-main:not(:has(.wsg-landing)) .section-head h2{line-hei
 .news-detail-actions .news-share-icon:focus-visible{outline:2px solid var(--fi-gold);outline-offset:2px}
 @media(max-width:899px){
   .news-detail-cover{aspect-ratio:16/8}
-  .read-layout aside.service-detail-rail{grid-row:auto}
+  .read-layout aside:is(.news-detail-rail,.service-detail-rail){grid-row:auto}
 }
 .wsg-public-main:not(:has(.wsg-landing)) .gallery figure{overflow:hidden;border-radius:17px}
 .wsg-public-main:not(:has(.wsg-landing)) .chapter{border-block-start-color:var(--fi-line)}

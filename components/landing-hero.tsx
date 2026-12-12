@@ -65,11 +65,10 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
     <FalconOpening locale={l}/>
     <div className="fin-shell fin-hero-content">
       <div className="fin-hero-copy">
-        <h1 id="landing-title" className={hasLead?"fin-hero-headline":"fin-hero-intro"} aria-label={hasLead&&l==='ar'?lead:undefined}>{hasLead?tx('حلــــول أمنيــــة مخصّصــــة',lead):intro}</h1>
+        <h1 id="landing-title" className={hasLead?"fin-hero-headline":"fin-hero-intro"}>{hasLead?lead:intro}</h1>
         {hasLead&&<p className="fin-hero-intro">{intro.slice(lead.length).trimStart()}</p>}
       </div>
       <div className="fin-person-stage" data-fin-entrance={portraitReady?'ready':undefined}>
-        <div className="fin-portrait-halo" aria-hidden="true"/>
         <div className="fin-cloud fin-cloud-back" data-fin-back aria-hidden="true"/>
         <div className="fin-guard-motion" data-fin-guard aria-hidden="true">
           <div className="fin-guard-entry">

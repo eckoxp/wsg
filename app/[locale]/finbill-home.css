@@ -115,7 +115,6 @@ html[dir=rtl] .fin-cta-art::after{transform:scaleX(-1)}
 .fin-hero-headline+.fin-hero-intro{margin-block-start:0;font-size:clamp(.95rem,1.28vw,1.16rem);font-weight:400;line-height:1.68}
 .fin-hero-intro{max-width:49ch;margin-block:17px 24px;color:#f0f5fc;text-shadow:0 2px 12px #071428d9;font-size:clamp(1.12rem,1.56vw,1.42rem);line-height:1.58;font-weight:600;text-wrap:balance}
 .fin-person-stage{position:relative;width:min(100%,940px);height:clamp(420px,62svh,650px);margin:clamp(27px,4.3svh,57px) auto 0;isolation:isolate;perspective:1000px;direction:ltr;overflow:visible}
-.fin-portrait-halo{position:absolute;z-index:-2;inset:0 13% auto;height:96%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#a9bdd471 4%,#8eaccb57 44%,transparent 74%);opacity:.85}
 .fin-guard-motion{position:absolute;inset:clamp(-76px,-5.1vw,-56px) 20% -18%;z-index:1;transform-origin:50% 40%;pointer-events:none;overflow:visible}
 .fin-guard-photo{display:block;width:100%;height:auto;object-fit:contain;object-position:center top;filter:drop-shadow(0 11px 20px #10263a31);mask-image:linear-gradient(#000 69%,#000b 83%,transparent 99%)}
 .fin-cloud{
@@ -125,7 +124,16 @@ html[dir=rtl] .fin-cta-art::after{transform:scaleX(-1)}
  mask-composite:intersect;
 }
 .fin-cloud::before{content:"";position:absolute;inset:0;background:url('/source/landing-clouds.webp') center/100% 100% no-repeat;filter:saturate(.23) brightness(1.13) contrast(.87) blur(2.6px);mask-image:radial-gradient(ellipse 68% 54% at 50% 56%,#000 20%,#000c 47%,#0005 71%,transparent 94%)}
-.fin-cloud-back{inset:18% -11% 4%;z-index:-1;opacity:.49}
+.fin-cloud-back{
+ inset:2% -15% 3%;z-index:-1;opacity:.77;
+ mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),
+   linear-gradient(180deg,transparent,#000 19%,#000 56%,#0008 77%,transparent);
+}
+.fin-cloud-back::before{
+ background-size:100% 80%;background-position:center 43%;
+ filter:grayscale(.9) brightness(1.17) contrast(.88) blur(4.4px);
+ mask-image:linear-gradient(180deg,transparent,#000 29%,#000 57%,#0008 76%,transparent);
+}
 .fin-cloud-front{width:118%;height:67%;bottom:-10%;z-index:2}
 .fin-cloud-one{left:-42%;opacity:.91}
 .fin-cloud-two{right:-42%;opacity:.87;scale:-1 1}
@@ -151,7 +159,7 @@ html[dir=rtl] .fin-cta-art::after{transform:scaleX(-1)}
  .fin-hero-intro{margin-block:10px 19px}
  .fin-person-stage{height:clamp(334px,52svh,478px);margin-top:24px}
  .fin-guard-motion{inset:-53px 9% -10%}
- .fin-cloud-back{inset:21% -29% 3%}
+ .fin-cloud-back{inset:7% -27% 2%}
  .fin-cloud-front{width:158%;height:57%;bottom:-7%}
  .fin-cloud-one{left:-61%}
  .fin-cloud-two{right:-61%}
