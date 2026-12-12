@@ -10,27 +10,24 @@ import './site-navigation.css';
 export function Header({locale:l,company}:{locale:Locale;company:{name:{ar:string;en:string}}}){
   const pathname=usePathname(),reduced=useReducedMotion();
   const home=pathname===pathFor(l);
-  const [open,setOpen]=useState(false),[solid,setSolid]=useState(false),[hidden,setHidden]=useState(false);
-  const [pastHero,setPastHero]=useState(false),[overTech,setOverTech]=useState(false);
+  const [open,setOpen]=useState(false),[solid,setSolid]=useState(false);
+  const [tone,setTone]=useState<'dark'|'light'>();
   const toggle=useRef<HTMLButtonElement>(null),first=useRef<HTMLAnchorElement>(null),header=useRef<HTMLElement>(null);
   useEffect(()=>{
-    let last=window.scrollY;
     const hero=document.querySelector<HTMLElement>('main :is(.fin-hero,.about-wave-panel,.editorial-wave)');
+    const company=home?document.getElementById('company'):null;
     const technology=home?document.querySelector<HTMLElement>('#technologies .tech-scroll-sticky'):null;
+    const footer=home?document.querySelector<HTMLElement>('footer.wsg-finbill-footer'):null;
     const onScroll=()=>{
-      const current=window.scrollY;
       const navHeight=header.current?.querySelector<HTMLElement>('.nav-shell')?.offsetHeight??72;
-      if(technology){
-        const frame=technology.getBoundingClientRect();
-        setOverTech(frame.top<=navHeight*.42&&frame.bottom>=navHeight);
-      }else setOverTech(false);
-      setSolid(current>32);
-      if(hero){
-        const zone=hero.getBoundingClientRect();
-        setPastHero(zone.top+zone.height*.69<=navHeight);
-      }
-      else setPastHero(false);
-      if(Math.abs(current-last)>6){setHidden(current>220&&current>last);last=current;}
+      const probe=navHeight*.55;
+      const overlaps=(element:HTMLElement|null)=>{
+        const rect=element?.getBoundingClientRect();
+        return !!rect&&rect.top<=probe&&rect.bottom>probe;
+      };
+      const dark=overlaps(footer)||overlaps(technology)||(overlaps(hero)&&!overlaps(company));
+      setTone(dark?'dark':'light');
+      setSolid(window.scrollY>32);
     };
     onScroll();
     window.addEventListener('scroll',onScroll,{passive:true});
@@ -69,7 +66,7 @@ export function Header({locale:l,company}:{locale:Locale;company:{name:{ar:strin
   ];
   const other=l==='ar'?'en':'ar';
   const alternate=pathname?.replace(/^\/(ar|en)(?=\/|$)/,'/'+other)||'/'+other;
-  return <header ref={header} data-tech-hero={home&&overTech?"true":undefined} data-past-hero={pastHero?"true":undefined} data-menu-open={open?"true":undefined} className={'site-header wsg-site-nav'+(solid||open?' solid':'')+(hidden&&!open&&!overTech?' retract':'')}>
+  return <header ref={header} data-nav-tone={tone} data-menu-open={open?"true":undefined} className={'site-header wsg-site-nav'+(solid||open?' solid':'')}>
     <div className="shell nav-shell">
       <Link href={pathFor(l)} className="brand" aria-label={company.name[l]} onClick={()=>setOpen(false)}><Image src={publicWordmark} alt={company.name[l]} width={146} height={57} priority unoptimized/></Link>
       <nav aria-label={tr(l,'القائمة الرئيسية','Main navigation')} className="desktop-nav">{links.map(([path,title])=>{const dest=pathFor(l,path),active=path?pathname===dest||pathname?.startsWith(dest+'/'):pathname===dest;return <Link key={path} href={dest} aria-current={active?'page':undefined}>{title}{active&&<motion.span layoutId="active" transition={reduced?{duration:0}:{duration:.32}}/>}</Link>;})}</nav>

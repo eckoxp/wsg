@@ -21,14 +21,15 @@ for(const {locale,width,height} of [{locale:'ar',width:1440,height:900},{locale:
       return Number(clip.match(/inset\(0px ([\d.]+)%/)?.[1]??0);
     }),{timeout:800,intervals:[30,40,50]}).toBeGreaterThan(37);
     expect(Math.abs((await position())-initial)).toBeLessThan(3);
-    await expect.poll(position,{timeout:1700,intervals:[50,80,100]}).toBeGreaterThan(initial+45);
+    await expect.poll(async()=>Math.abs((await position())-initial),{timeout:1700,intervals:[50,80,100]}).toBeGreaterThan(45);
     await expect(layer).toHaveAttribute('data-falcon-state','landed');
     await expect(layer).toBeHidden();
     const rect=await page.locator(emblem).boundingBox();
     expect(rect).not.toBeNull();
-    expect(Math.abs(rect!.x+rect!.width/2-width/2)).toBeLessThan(2);
+    await expect(page.locator(".fin-hero-intro "+emblem)).toHaveCount(1);
     expect(rect!.y+rect!.height).toBeLessThan(height);
-    expect(rect!.width).toBeCloseTo(width<700?width*.26:100,0);
+    expect(rect!.width).toBeGreaterThanOrEqual(16);
+    expect(rect!.width).toBeLessThanOrEqual(21);
     await page.reload({waitUntil:'networkidle'});
     await expect(layer).toBeHidden();
     await expect(page.locator(emblem)).toBeVisible();

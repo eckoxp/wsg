@@ -2,8 +2,9 @@
 
 import {useEffect,useId,useRef,useState} from 'react';
 import Image from 'next/image';
-import {Cctv,Fingerprint,PawPrint,Radio,ShieldCheck} from 'lucide-react';
-import {tr,type Locale} from '@/lib/catalog';
+import Link from 'next/link';
+import {ArrowLeft,ArrowRight,Cctv,Fingerprint,PawPrint,Radio,ShieldCheck} from 'lucide-react';
+import {pathFor,tr,type Locale} from '@/lib/catalog';
 import {LandingHeroVideo} from './landing-hero-video';
 import {HeroWaveField} from './hero-wave-field';
 import {FalconOpening} from './falcon-opening';
@@ -17,6 +18,9 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
   const tx=(ar:string,en:string)=>tr(l,ar,en);
   const lead=tx('حلول أمنية مخصّصة','Tailored protection');
   const hasLead=intro.startsWith(lead+' ');
+  const description=hasLead?intro.slice(lead.length).trimStart():'';
+  const secondLine=l==='ar'?description.indexOf('الحراسة المدرّبة'):-1;
+  const emblem=<span className="falcon-landing" data-falcon-landing="" aria-hidden="true"><Image src="/falcon/emblem.svg" width={164} height={184} alt="" unoptimized/></span>;
   const chips=[
     {Icon:ShieldCheck,label:tx('الحراسات الأمنية','Security guarding')},
     {Icon:Cctv,label:tx('تقنيات المراقبة','Surveillance technology')},
@@ -36,18 +40,13 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
         if(attempt!==generation||reduce.matches)return;
         gsap.registerPlugin(ScrollTrigger);
         const guard=host.querySelector('[data-fin-guard]');
-        const back=host.querySelector('[data-fin-back]');
-        const fronts=host.querySelectorAll('[data-fin-front]');
-        if(!guard||!back||!fronts.length)return;
+        if(!guard)return;
         const direction=l==='ar'?-1:1;
         const ctx=gsap.context(()=>{
-          const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:host,start:'top top',end:'bottom 22%',scrub:true,invalidateOnRefresh:true}});
+          const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:host.parentElement??host,start:'top top',end:()=>'+='+host.offsetHeight*.78,scrub:true,invalidateOnRefresh:true}});
           const mobile=()=>window.innerWidth<=700;
           tl.fromTo(guard,{rotationY:-4*direction,rotationZ:1.8*direction,scale:.985},{rotationY:0,rotationZ:0,scale:1,x:()=>mobile()?3*direction:11*direction,y:()=>mobile()?-10:-21,duration:.48},0)
-            .to(guard,{x:0,y:()=>mobile()?7:10,duration:.52},.48)
-            .to(back,{x:()=>-Math.min(window.innerWidth*.135,183),scale:1.055,duration:1,ease:'sine.inOut'},0)
-            .to(fronts[0],{x:()=>Math.min(window.innerWidth*.40,540),opacity:.82,duration:1,ease:'sine.inOut'},0);
-          if(fronts[1])tl.to(fronts[1],{x:()=>-Math.min(window.innerWidth*.074,100),opacity:.78,duration:1,ease:'sine.inOut'},0);
+            .to(guard,{x:0,y:()=>mobile()?7:10,duration:.52},.48);
         },host);
         host.dataset.finMotion='true';
         cleanup=()=>{ctx.revert();delete host.dataset.finMotion;};
@@ -64,11 +63,13 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
     <FalconOpening locale={l}/>
     <div className="fin-shell fin-hero-content">
       <div className="fin-hero-copy">
-        <h1 id="landing-title" className={hasLead?"fin-hero-headline":"fin-hero-intro"}>{hasLead?lead:intro}</h1>
-        {hasLead&&<p className="fin-hero-intro">{intro.slice(lead.length).trimStart()}</p>}
+        <h1 id="landing-title" className={hasLead?"fin-hero-headline":"fin-hero-intro"}>{hasLead?(l==='ar'?<>حلول أمنية <span className="fin-hero-headline-accent">متخصص</span></>:lead):<>{emblem}{intro}</>}</h1>
+        {hasLead&&<p className="fin-hero-intro fin-hero-description">{emblem}<span className="fin-hero-description-text">
+          {secondLine>0?<>{description.slice(0,secondLine)}<span className="fin-hero-description-tail">{description.slice(secondLine)}</span></>:description}
+        </span></p>}
+        <Link className="button fin-gold fin-hero-services" href={pathFor(l,'services')}>{tx('تعرف على خدماتنا','Explore our services')}{l==='ar'?<ArrowLeft size={17} aria-hidden="true"/>:<ArrowRight size={17} aria-hidden="true"/>}</Link>
       </div>
       <div className="fin-person-stage" data-fin-entrance={portraitReady?'ready':undefined}>
-        <div className="fin-cloud fin-cloud-back" data-fin-back aria-hidden="true"/>
         <div className="fin-guard-motion" data-fin-guard aria-hidden="true">
           <div className="fin-guard-entry">
             <Image className="fin-guard-photo" src={portraitFallback?'/source/finbill-guard.webp':'/source/wsg-guard-team.webp'} alt="" width={1222} height={1287}
@@ -76,12 +77,7 @@ export function LandingHero({locale:l,intro}:{locale:Locale;intro:string}){
               onLoad={()=>setPortraitReady(true)} onError={()=>setPortraitFallback(true)}/>
           </div>
         </div>
-        <div className="fin-cloud fin-cloud-front fin-cloud-one" data-fin-front aria-hidden="true"/>
-        <div className="fin-cloud fin-cloud-front fin-cloud-two" data-fin-front aria-hidden="true"/>
       </div>
-    </div>
-    <div className="falcon-landing" data-falcon-landing="" aria-hidden="true">
-      <Image src="/falcon/emblem-navy.svg" width={164} height={184} alt="" unoptimized/>
     </div>
   <div className="fin-hero-features fin-shell" role="group" aria-label={tx('مجالات الحماية','Areas of protection')}>
     {chips.map(({Icon,label},i)=><button key={label} type="button" className="fin-hero-feature"

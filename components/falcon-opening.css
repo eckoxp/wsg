@@ -4,19 +4,10 @@
 .falcon-wordmark,.falcon-seal{position:absolute;display:block;pointer-events:none;z-index:1;object-fit:contain;margin:0}
 .falcon-wordmark{width:min(258px,63vw);height:auto;inset:50% auto auto 50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 22px #e8b65242)}
 .falcon-seal{left:0;top:0;width:70px;height:auto;opacity:0;transform-origin:top left;filter:drop-shadow(0 0 17px #e4b7657d)}
-.falcon-landing{position:absolute;left:50%;inset-block-start:min(calc(100svh - clamp(68px,10svh,98px)),calc(100% - var(--fin-features-height,0px) - var(--fin-features-lift,0px) - 12px - clamp(33px,4.4vw,57px)));translate:-50% -50%;z-index:4;width:clamp(58px,7.8vw,100px);aspect-ratio:163.51/184.45;isolation:isolate;direction:ltr;display:block;-webkit-tap-highlight-color:transparent}
-@media(max-width:699px){
-  .falcon-landing{
-    width:clamp(88px,26vw,116px);
-    inset-block-start:min(clamp(clamp(530px,145vw,630px),calc(100svh - max(194px,24svh)),690px),calc(100% - var(--fin-features-height,77px) - var(--fin-features-lift,0px) - 12px - clamp(50px,14.67vw,66px)));
-  }
+.falcon-landing{
+ display:inline-block;inline-size:clamp(16px,1.45vw,21px);aspect-ratio:163.51/184.45;
+ margin-inline-end:.45em;vertical-align:-.23em;pointer-events:none;
 }
 .falcon-landing[data-falcon-landing=pending]{opacity:0;visibility:hidden}
-.falcon-landing img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 9px #10233a20)}
-.falcon-landing[data-falcon-landing=landed]::after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:url('/falcon/emblem.svg') center/100% 100% no-repeat;
- animation:falcon-settle-navy .68s ease-out both;
-}
-@keyframes falcon-settle-navy{from{opacity:1}to{opacity:0}}
-@media(prefers-reduced-motion:reduce){.falcon-opening{display:none!important}.falcon-landing:is([data-falcon-landing]){opacity:1;visibility:visible}.falcon-landing::after{display:none!important;animation:none!important}}
+.falcon-landing img{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){.falcon-opening{display:none!important}.falcon-landing:is([data-falcon-landing]){opacity:1;visibility:visible}}
