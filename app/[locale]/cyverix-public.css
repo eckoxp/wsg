@@ -356,3 +356,21 @@ html[dir=rtl] .cy-company-page .lucide-arrow-up-right{transform:scaleX(-1)}
   .cy-public :is(.cy-service-rail,.cy-value-stack) {--cy-accordion-time:0ms}
  }
 }
+
+/* Keep the desktop image crop and line breaks fixed throughout a switch.
+   Animate the visible window, not the text/image layout inside it. */
+.cy-public .cy-service-rail summary {-webkit-user-select:none;user-select:none}
+@supports (width:1cqi) and selector(details::details-content) {
+ @media(min-width:821px) {
+  .cy-public .cy-service-rail {container-type:inline-size;--cy-accordion-count:1}
+  .cy-public .cy-service-rail:has(> details:nth-child(2)) {--cy-accordion-count:2}
+  .cy-public .cy-service-rail:has(> details:nth-child(3)) {--cy-accordion-count:3}
+  .cy-public .cy-service-rail:has(> details:nth-child(4)) {--cy-accordion-count:4}
+  .cy-public .cy-service-rail details::details-content {overflow:clip}
+  .cy-public .cy-service-rail .cy-service-panel {
+    box-sizing:border-box;
+    inline-size:max(0px,calc(100cqi - var(--cy-accordion-label) * var(--cy-accordion-count) - 6px));
+    max-inline-size:none;
+  }
+ }
+}
