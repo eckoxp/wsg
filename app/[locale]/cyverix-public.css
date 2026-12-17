@@ -261,3 +261,39 @@ html[dir=rtl] .cy-company-page .lucide-arrow-up-right{transform:scaleX(-1)}
 
 .cy-public .cy-watch:disabled{cursor:not-allowed;opacity:.68}
 .cy-public .cy-watch:disabled:hover span{background-color:var(--cy-gold-fill,var(--cy-action));color:var(--cy-gold-dark,#fff)}
+
+/* Gold accent trial: retain the navy surfaces and keep text legible. */
+.cy-public{
+  --cy-gold-fill:#dcb664;
+  --cy-gold-hover:#ebca83;
+  --cy-gold-ink:#765014;
+  --cy-gold-text:#f1d393;
+  --cy-gold-dark:#211707;
+  --cy-action:var(--cy-gold-ink);
+  --cy-blue:var(--cy-gold-ink);
+}
+.cy-public .site-header.wsg-site-nav .nav-contact,
+.cy-public :is(.cy-pill,.cy-round,.cy-watch span,.cy-video button),
+.cy-public .button:is(.primary,.fin-gold),
+.cy-public .contact-form button[type=submit]{
+  background:var(--cy-gold-fill);
+  color:var(--cy-gold-dark);
+}
+.cy-public .site-header.wsg-site-nav .nav-contact:hover,
+.cy-public :is(.cy-pill:hover,.cy-round:hover,.cy-watch:hover span,.cy-video button:hover),
+.cy-public .button:is(.primary,.fin-gold):hover,
+.cy-public .contact-form button[type=submit]:hover{
+  background:var(--cy-gold-hover);
+  color:var(--cy-gold-dark);
+}
+.cy-public .cy-pill span{color:var(--cy-gold-dark);background:#fff7e5}
+.cy-public :is(.cy-topbar svg,.cy-tech-copy svg,.cy-company-topics summary h3 svg,.cy-company-topics ol.prose li::marker){color:var(--cy-gold-text)}
+.cy-public .cy-card-n{color:var(--cy-gold-text)}
+.cy-public .cy-service-rail details:not([open]) .cy-card-n{color:transparent;-webkit-text-stroke:1px #dcb664a3}
+.cy-public footer.site-footer.wsg-finbill-footer{--fi-gold-text:var(--cy-gold-text)}
+.cy-public .fin-cta{background:linear-gradient(120deg,#eace8e,#cfaa5d);color:var(--cy-gold-dark)}
+.cy-public .fin-cta-copy :is(h2,p){color:var(--cy-gold-dark)}
+.cy-public footer .fin-cta .button{background:#fff8e9;color:var(--cy-gold-dark)}
+.cy-public .fin-cta-tile{background:linear-gradient(145deg,#fff6,#7a4f141a);border-color:#fff6daaa;box-shadow:0 12px 25px #51330832}
+.cy-public .fin-cta-tile svg{color:#68430c}
+.cy-public :is(.cy-services,.cy-hero,.cy-tech,.cy-company-banner) :is(a,button,summary):focus-visible{outline-color:var(--cy-gold-text)}
