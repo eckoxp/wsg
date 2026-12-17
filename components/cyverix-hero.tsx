@@ -1,14 +1,9 @@
-'use client';
-
-import {useRef} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {ArrowUpRight,Play,X,ShieldCheck,Cctv,Fingerprint,PawPrint,Radio} from 'lucide-react';
+import {ArrowUpRight,Play,ShieldCheck,Cctv,Fingerprint,PawPrint,Radio} from 'lucide-react';
 import {pathFor,tr,type Locale} from '@/lib/catalog';
 
 export function CyverixHero({locale:l,intro}:{locale:Locale;intro:string}){
-  const modal=useRef<HTMLDialogElement>(null);
-  const video=useRef<HTMLVideoElement>(null);
   const tx=(ar:string,en:string)=>tr(l,ar,en);
   const lead=tx('حلول أمنية مخصّصة','Tailored protection');
   const hasLead=intro.startsWith(lead+' ');
@@ -20,7 +15,7 @@ export function CyverixHero({locale:l,intro}:{locale:Locale;intro:string}){
         {hasLead&&<p>{intro.slice(lead.length).trimStart()}</p>}
         <div className="cy-hero-actions">
           <Link className="cy-pill" href={pathFor(l,'services')}>{tx('تعرف على خدماتنا','Explore our services')} <span><ArrowUpRight size={18}/></span></Link>
-          <button className="cy-watch" type="button" onClick={()=>{modal.current?.showModal();void video.current?.play().catch(()=>{});}}><span><Play size={17} fill="currentColor"/></span>{tx('شاهد الفيديو','Watch video')}</button>
+          <button className="cy-watch" type="button" disabled><span><Play size={17} fill="currentColor"/></span>{tx('شاهد الفيديو','Watch video')}</button>
         </div>
       </div>
       <div className="cy-hero-media">
@@ -31,9 +26,5 @@ export function CyverixHero({locale:l,intro}:{locale:Locale;intro:string}){
     <ul className="cy-chips" aria-label={tx('مجالات الحماية','Areas of protection')}>
       {chips.map(([Icon,label])=><li key={label}><Icon size={19} aria-hidden="true"/>{label}</li>)}
     </ul>
-    <dialog ref={modal} className="cy-video" aria-label={tx('فيديو حراسات الوطن','Wataniya Security video')} onClose={()=>video.current?.pause()}>
-      <form method="dialog"><button type="submit" aria-label={tx('إغلاق الفيديو','Close video')}><X size={24}/></button></form>
-      <video ref={video} src="/source/wsg-hero-background.mp4" poster="/source/wsg-hero-background.jpg" muted controls playsInline preload="none"/>
-    </dialog>
   </section>;
 }
