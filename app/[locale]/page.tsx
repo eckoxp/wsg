@@ -41,7 +41,6 @@ export default async function Home({params}:Props){
           <Link className="cy-round" href={pathFor(l,'contact')} aria-label={tx('تواصل معنا','Contact us')}><ArrowUpRight size={28}/></Link>
         </div>
         <div className="cy-about-copy">
-          <span className="cy-eyebrow">{tx('عن الشركة','About us')}</span>
           <h2 id="cy-company-heading">{about?.heading||c.tagline[l]}</h2>
           <p>{about?.intro||c.description?.[l]||c.tagline[l]}</p>
           <Link className="cy-pill" href={pathFor(l,'about')}>{tx('المزيد عن الشركة','More about the company')}<span><ArrowUpRight size={18}/></span></Link>
@@ -50,7 +49,6 @@ export default async function Home({params}:Props){
     </section>
     {serviceCards.length>0&&<section className="cy-section cy-services" aria-labelledby="cy-services-heading">
       <header className="cy-shell cy-center">
-        <span className="cy-eyebrow">{tx('خدماتنا','Our services')}</span>
         <h2 id="cy-services-heading">{tx('حلول أمنية لاحتياجات حقيقية.','Security solutions for real needs.')}</h2>
         <p>{tx('الأمن الرقمي وتقنيات المراقبة ووحدات K9، لحماية المنشآت والأفراد والأصول.','Digital security, surveillance technology and K9 services for protecting facilities, people and assets.')}</p>
       </header>
@@ -68,7 +66,6 @@ export default async function Home({params}:Props){
     {values.length>0&&<section className="cy-section cy-values" aria-labelledby="cy-values-heading">
       <div className="cy-shell cy-split">
         <div>
-          <span className="cy-eyebrow">{tx('عن الشركة','About us')}</span>
           <h2 id="cy-values-heading">{tx('الرؤية والرسالة والأهداف والمسؤولية الاجتماعية','Vision, mission, objectives and social responsibility')}</h2>
           <div className="cy-value-stack">{values.map((item,i)=><details key={item.id} name="cy-company-values" open={i===0}>
             <summary><h3>{item.title}</h3><span aria-hidden="true">+</span></summary>
@@ -80,8 +77,7 @@ export default async function Home({params}:Props){
     </section>}
     {tabs.length>0&&<section id="technologies" className="cy-section cy-tech" aria-labelledby="cy-tech-heading">
       <div className="cy-shell">
-        <div className="cy-center"><span className="cy-eyebrow">{tx('التقنيات','Technology')}</span>
-        <h2 id="cy-tech-heading">{tx('تقنيات تدعم الحماية.','Technology that supports protection.')}</h2>
+        <div className="cy-center">        <h2 id="cy-tech-heading">{tx('تقنيات تدعم الحماية.','Technology that supports protection.')}</h2>
         <p>{tx('نعتمد على التقنيات والأنظمة الذكية لرفع كفاءة العمليات الأمنية وتقديم حلول أكثر أماناً وفعالية.','We use smart systems and technology to improve security operations and deliver safer, more effective solutions.')}</p></div>
         <div className="cy-card-grid">{tabs.map((item)=><Link className="cy-tech-card" key={item.id} href={item.href}>
           {item.image?<div className="cy-photo"><Image src={item.image} alt="" fill sizes="(max-width:760px) 90vw, 32vw"/></div>:<div className="cy-photo cy-photo-fallback"><ShieldCheck size={44}/></div>}
@@ -91,7 +87,7 @@ export default async function Home({params}:Props){
     </section>}
     {displayNews.length>0&&<section className="cy-section cy-news" aria-labelledby="cy-news-heading">
       <div className="cy-shell">
-        <header className="cy-center"><span className="cy-eyebrow">{tx('الأخبار','News')}</span><h2 id="cy-news-heading">{tx('أخبار ورؤى أمنية.','News & security insights.')}</h2></header>
+        <header className="cy-center"><h2 id="cy-news-heading">{tx('أخبار ورؤى أمنية.','News & security insights.')}</h2></header>
         <div className="cy-card-grid">{displayNews.map(entry=><Link key={entry.slug} className="cy-news-card" href={pathFor(l,'news/'+entry.slug)}>
           <div className="cy-photo">{entry.image&&<Image src={entry.image} alt="" fill sizes="(max-width:760px) 90vw, 32vw"/>}</div>
           <div className="cy-news-copy">{entry.date&&<time dateTime={entry.date}>{new Intl.DateTimeFormat(l==='ar'?'ar-SA-u-ca-gregory':'en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(entry.date))}</time>}<h3>{entry.title}</h3><p>{entry.summary}</p><ArrowRight className="arrow-forward" size={20} aria-hidden="true"/></div>

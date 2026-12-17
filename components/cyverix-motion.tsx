@@ -3,10 +3,9 @@
 import {useEffect} from 'react';
 import {usePathname} from 'next/navigation';
 
-type Motion='label'|'headline'|'visual'|'body'|'card';
+type Motion='headline'|'visual'|'body'|'card';
 
 const groups:[string,Motion][]=[
-  ['.cy-eyebrow','label'],
   ['.cy-section h2,.section-head h2,.directory-head h3,.contact-summary h2,.contact-panel h2,.callout h2','headline'],
   ['.cy-about-art,.cy-company-mosaic,.cy-values-photo,.editorial-plate,.company-visual,.news-detail-cover','visual'],
   ['.cy-about-copy > p,.cy-about-copy > .prose,.cy-center > p,.cy-about-copy > .cy-pill,.cy-value-stack,.detail-prose','body'],
@@ -51,7 +50,7 @@ export function CyverixMotion(){
             ?{opacity:.28,transform:'translateY('+shift+'px)',clipPath:'inset(0 0 34% 0)'}
             :type==='visual'
             ?{opacity:.58,transform:'translateY('+shift+'px) scale(.982)',clipPath:'inset(7% 3% round 22px)'}
-            :{opacity:type==='label'?.42:.55,transform:'translateY('+(type==='label'?9:shift)+'px)'};
+            :{opacity:.55,transform:'translateY('+shift+'px)'};
           const end:Keyframe={opacity:1,transform:'translateY(0) scale(1)'};
           if(type==='visual'||type==='headline')end.clipPath='inset(0 0 0)';
           const delay=type==='card'?order*(mobile?28:58):type==='body'?(mobile?30:82):type==='headline'?35:0;

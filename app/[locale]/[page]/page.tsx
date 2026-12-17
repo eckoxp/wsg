@@ -41,7 +41,6 @@ export default async function Page({params}:Props){
             <div className="cy-photo cy-company-mosaic-small"><Image src="/source/wsg-guard-team.webp" alt="" fill sizes="(max-width:760px) 34vw, 15vw"/></div>
           </div>
           <div className="cy-about-copy">
-            <span className="cy-eyebrow">{doc.title}</span>
             <h2 id="cy-company-intro">{doc.heading||doc.title}</h2>
             {doc.intro&&<p>{doc.intro}</p>}
             {intro&&<BodyText text={intro} html/>}
@@ -50,8 +49,7 @@ export default async function Page({params}:Props){
         </div>
       </section>
       {items.length>0&&<section className="cy-section cy-services cy-company-topics" aria-labelledby="cy-company-topics-title">
-        <header className="cy-shell cy-center"><span className="cy-eyebrow">{doc.title}</span>
-          <h2 id="cy-company-topics-title">{tr(l,'قيمنا والتزاماتنا','Our values and commitments')}</h2>
+        <header className="cy-shell cy-center">          <h2 id="cy-company-topics-title">{tr(l,'قيمنا والتزاماتنا','Our values and commitments')}</h2>
         </header>
         {rows.map((row,rowIndex)=><div className="cy-service-rail" key={rowIndex}>
           {row.map((item,position)=>{const i=rowIndex*4+position;return <details key={item.id} id={item.id} name={'cy-company-topics-'+rowIndex} open={position===0}>
@@ -64,7 +62,6 @@ export default async function Page({params}:Props){
         </div>)}
       </section>}
       <section className="cy-section cy-company-reach"><div className="cy-shell cy-center">
-        <span className="cy-eyebrow">{tr(l,'تواصل معنا','Contact us')}</span>
         <h2>{tr(l,'لنبدأ الحديث عن احتياجاتك الأمنية.','Let’s talk about your security needs.')}</h2>
         <Link className="cy-pill" href={pathFor(l,'contact')}>{contact}<span><ArrowUpRight size={18}/></span></Link>
       </div></section>

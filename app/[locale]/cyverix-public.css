@@ -69,8 +69,6 @@
 .cy-about-primary{position:absolute;inset:0 15% 12% 0;inset-inline:0 15%}
 .cy-about-secondary{position:absolute;inset:auto 0 0 auto;inset-inline: auto 0;width:43%;height:48%;border:7px solid var(--cy-paper)}
 .cy-about-art .cy-round{position:absolute;inset-block-start:6%;inset-inline-end:5%;outline:11px solid white;width:72px;height:72px}
-.cy-eyebrow{display:inline-flex;gap:9px;align-items:center;width:fit-content;border-radius:999px;background:white;color:var(--cy-navy);font-size:.88rem;font-weight:670;padding:9px 18px;margin-bottom:16px;border:1px solid #e7ecf2}
-.cy-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cy-blue);flex:none}
 .cy-section h2{font-weight:690;font-size:clamp(2rem,3.2vw,3.45rem);letter-spacing:-.045em;line-height:1.16;margin:0 0 19px;text-wrap:balance}
 .cy-section p{color:var(--cy-muted);line-height:1.75}
 .cy-about-copy>.cy-pill{margin-top:22px}
