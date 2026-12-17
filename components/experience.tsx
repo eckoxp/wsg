@@ -3,6 +3,7 @@
 import {useEffect,useRef} from 'react';
 import {usePathname} from 'next/navigation';
 import type Lenis from 'lenis';
+import {CyverixMotion} from './cyverix-motion';
 
 const reduceQuery='(prefers-reduced-motion: reduce)';
 const fineQuery='(pointer: fine) and (hover: hover)';
@@ -58,7 +59,7 @@ export function Experience(){
         if(requested!==generation||reduction.matches||!fine.matches)return;
 
         const lenis=new Lenis({
-          autoRaf:false,lerp:.145,syncTouch:false,anchors:false,stopInertiaOnNavigate:true,
+          autoRaf:false,lerp:.115,syncTouch:false,anchors:false,stopInertiaOnNavigate:true,
           prevent:node=>node.matches('.mobile-nav, dialog, textarea, select, [contenteditable="true"], [data-lenis-prevent]'),
         });
         let frame=0,clock=1,previous:number|null=null;
@@ -124,6 +125,7 @@ export function Experience(){
   },[]);
 
   useEffect(()=>{
+    if(document.querySelector('.cy-public'))return;
     const reduction=window.matchMedia(reduceQuery),desktop=window.matchMedia(desktopQuery);
     let generation=0,dispose:()=>void=()=>{};
     const synchronize=()=>{
@@ -239,5 +241,5 @@ export function Experience(){
     };
   },[path]);
 
-  return null;
+  return <CyverixMotion/>;
 }

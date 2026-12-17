@@ -4,10 +4,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {usePathname} from 'next/navigation';
 import {AnimatePresence,motion,useReducedMotion} from 'motion/react';
-import {ArrowUpRight,Menu,Phone,X} from 'lucide-react';
-import {pathFor,publicWordmark,tr,type Locale} from '@/lib/catalog';
+import {ArrowUpRight,Mail,MapPin,Menu,Phone,X} from 'lucide-react';
+import {pathFor,phoneHref,publicWordmark,tr,type Locale} from '@/lib/catalog';
 import './site-navigation.css';
-export function Header({locale:l,company}:{locale:Locale;company:{name:{ar:string;en:string}}}){
+export function Header({locale:l,company}:{locale:Locale;company:{name:{ar:string;en:string};email:string;address:{ar:string;en:string};phone:string}}){
   const pathname=usePathname(),reduced=useReducedMotion();
   const home=pathname===pathFor(l);
   const [open,setOpen]=useState(false),[solid,setSolid]=useState(false);
@@ -67,6 +67,7 @@ export function Header({locale:l,company}:{locale:Locale;company:{name:{ar:strin
   const other=l==='ar'?'en':'ar';
   const alternate=pathname?.replace(/^\/(ar|en)(?=\/|$)/,'/'+other)||'/'+other;
   return <header ref={header} data-nav-tone={tone} data-menu-open={open?"true":undefined} className={'site-header wsg-site-nav'+(solid||open?' solid':'')}>
+    <div className="cy-topbar"><div><a href={'mailto:'+company.email}><Mail size={15}/><bdi>{company.email}</bdi></a><span><MapPin size={15}/>{company.address[l]}</span></div><a href={phoneHref(company.phone)}><Phone size={15}/>{tr(l,'للتواصل','Helpline')}: <bdi>{company.phone}</bdi></a></div>
     <div className="shell nav-shell">
       <Link href={pathFor(l)} className="brand" aria-label={company.name[l]} onClick={()=>setOpen(false)}><Image src={publicWordmark} alt={company.name[l]} width={146} height={57} priority unoptimized/></Link>
       <nav aria-label={tr(l,'القائمة الرئيسية','Main navigation')} className="desktop-nav">{links.map(([path,title])=>{const dest=pathFor(l,path),active=path?pathname===dest||pathname?.startsWith(dest+'/'):pathname===dest;return <Link key={path} href={dest} aria-current={active?'page':undefined}>{title}{active&&<motion.span layoutId="active" transition={reduced?{duration:0}:{duration:.32}}/>}</Link>;})}</nav>
