@@ -35,7 +35,9 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-falcon/types/**/*.ts",
-    ".next-falcon/dev/types/**/*.ts"
+    ".next-falcon/dev/types/**/*.ts",
+    ".next-readex-check/types/**/*.ts",
+    ".next-readex-check/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

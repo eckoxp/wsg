@@ -6,6 +6,7 @@ import {getCompany} from '@/lib/company';
 import {Header} from '@/components/header';
 import {Footer} from '@/components/footer';
 import {Experience} from '@/components/experience';
+import '@fontsource-variable/readex-pro';
 import './finbill-interior.css';
 import './cyverix-public.css';
 

@@ -7,6 +7,9 @@
   --paper:#fff;--muted:var(--cy-muted);--line:var(--cy-border);
   color:var(--cy-ink);background:var(--cy-paper);min-height:100dvh;
 }
+/* Use the same bundled typeface in Arabic and English; leave admin typography unchanged. */
+.cy-public,.skip:has(+ .cy-public){font-family:"Readex Pro Variable","IBM Plex Sans Arabic",Arial,sans-serif}
+.cy-public :is(.label-index,.hero-foot b,.principles span,.cin-feeds span){font-family:inherit}
 .cy-public .wsg-public-main{display:block;background:var(--cy-paper)}
 .cy-public .site-header.wsg-site-nav{
   --wsg-nav-ink:var(--cy-ink);--wsg-nav-active:var(--cy-action);--wsg-nav-height:82px;
